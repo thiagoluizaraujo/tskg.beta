@@ -1,0 +1,63 @@
+/* Retire a referência a natal.css para restaurar o tema padrão. */
+.hero {
+  --orla: url("assets/natal/dia.webp");
+  --ceu: #e8f4ff;
+  --nevoa: #fffffffa;
+  --borda: #f5faffcc;
+  background:
+    radial-gradient(ellipse 41% 50% at 25% 44%, var(--nevoa), var(--borda) 59%, transparent 100%),
+    var(--orla) right top / cover no-repeat #d9eaff;
+}
+.hero::before, .hero::after, .hero .orbit, .hero .halo, .hero .float {
+  display: none;
+}
+.hero .tag { color: #ae1732; }
+.hero .cosmos .helper, #pose {
+  content: url("assets/natal/presente-verao.webp");
+}
+.hero .helper[src$="comemorando.webp"], #pose[src$="agenda.webp"] {
+  content: url("assets/natal/positivo-verao.webp");
+}
+#pose[src$="comemorando.webp"], .invite img {
+  content: url("assets/natal/positivo-verao.webp");
+}
+.hero .preview { position: relative; right: 2%; }
+.hero .intro { position: relative; z-index: 1; }
+.hero .note { color: #102751; text-shadow: 0 0 5px white, 0 0 8px white; }
+@media (min-width: 861px) {
+  .hero .grid { min-height: clamp(555px, 41.67vw, 820px); }
+  .hero .note {
+    width: fit-content;
+    padding: 6px 12px;
+    background: #ffffffdc;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 860px) {
+  .hero {
+    background:
+      linear-gradient(var(--ceu) 41.6%, transparent 44%, transparent 74%, var(--ceu) 80%),
+      var(--orla) right 68% / auto 39% no-repeat var(--ceu);
+  }
+  .hero .preview { right: auto; }
+  .hero .cosmos { right: 8%; }
+}
+
+[data-noite] .hero {
+  --orla: url("assets/natal/noite.webp");
+  --ceu: #061738;
+  --nevoa: #03122cff;
+  --borda: #031432ed;
+}
+[data-noite] .hero .intro :is(h1, p) { color: white; }
+[data-noite] .hero h1 em { color: #8ee3ff; }
+[data-noite] .hero .tag { color: #ffdc8e; }
+@media (max-width: 860px) {
+  [data-noite] .hero {
+    background:
+      linear-gradient(var(--ceu) 42%, transparent 46%, transparent 82%, var(--ceu) 88%),
+      var(--orla) right 79% / auto 47% no-repeat var(--ceu);
+  }
+  [data-noite] .hero .note { color: white; text-shadow: none; }
+  [data-noite] .hero .note svg { color: #8ee3ff; }
+}

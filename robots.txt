@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taskingai.com.br/sitemap.xml

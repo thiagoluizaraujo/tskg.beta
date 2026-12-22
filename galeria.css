@@ -1,0 +1,175 @@
+#agenda > * {
+  min-width: 0;
+}
+#agenda .views {
+  max-width: 100%;
+  background: #edf2ff;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+#agenda .views button {
+  min-height: 44px;
+  padding: 10px clamp(6px, 1.2vw, 18px);
+}
+#agenda .views:has(button[aria-pressed="true"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px auto 5px 5px;
+  width: calc((100% - 10px) / 3);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #265ded, #1547c9);
+  box-shadow: 0 4px 10px #144db633;
+}
+#agenda .views:has(button[aria-pressed="true"]) button {
+  background: none;
+  box-shadow: none;
+}
+#agenda .views:has(button:nth-child(2)[aria-pressed="true"])::before {
+  transform: translateX(100%);
+}
+#agenda .views:has(button:nth-child(3)[aria-pressed="true"])::before {
+  transform: translateX(200%);
+}
+#agenda #viewtext {
+  min-height: 4.8em;
+}
+#agenda .screens {
+  background:
+    radial-gradient(ellipse at top right, #c7f1ff, transparent 75%),
+    linear-gradient(135deg, #e5edff, #adc6fc);
+  box-shadow: inset 0 0 0 1px #397aca1a;
+  touch-action: pan-y pinch-zoom;
+}
+#agenda .screens a:not([hidden]) {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  cursor: zoom-in;
+}
+#agenda .screens img {
+  aspect-ratio: 1.48;
+  max-height: none;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 13px #16377622);
+}
+#agenda .screens span {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 24px;
+  background: #ffffffd9;
+  color: #143775;
+  margin-top: 10px;
+}
+#agenda .screens a:hover span {
+  background: white;
+}
+.tk-gallery {
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  width: min(96vw, 1350px);
+  max-width: none;
+  max-height: 95dvh;
+  background: #f2f6ff;
+  color: #102350;
+  box-shadow: 0 36px 80px #020d2c40;
+}
+.tk-gallery::backdrop {
+  background: #06163cd9;
+  backdrop-filter: blur(8px);
+}
+html:has(.tk-gallery[open]) {
+  overflow: hidden;
+}
+.tk-gallery header {
+  display: flex;
+  position: static;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: white;
+  height: auto;
+}
+.tk-gallery strong {
+  margin-right: auto;
+  padding-left: 6px;
+}
+.tk-gallery button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #143775;
+  background: #edf2ff;
+  font-size: 24px;
+  line-height: 1;
+}
+.tk-gallery button:hover {
+  background: #cedfff;
+}
+.tk-gallery .tk-pan {
+  overflow: auto;
+  max-height: calc(95dvh - 64px);
+  overscroll-behavior: contain;
+}
+.tk-gallery img {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: calc(95dvh - 64px);
+  cursor: zoom-in;
+}
+.tk-gallery .tk-big {
+  width: max(1148px, 155%);
+  max-height: none;
+  cursor: zoom-out;
+}
+.tk-gallery :focus-visible,
+#agenda :focus-visible {
+  outline: 3px solid #103da9;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  #agenda #viewtext {
+    min-height: 3.4em;
+  }
+  .tk-gallery strong {
+    font-size: 14px;
+  }
+  .tk-gallery header {
+    gap: 3px;
+    padding: 8px;
+  }
+  .tk-gallery button {
+    width: 40px;
+  }
+  .tk-gallery {
+    border-radius: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #agenda .views::before {
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #agenda .screens a:not([hidden]) img,
+  .tk-gallery[open] {
+    animation: tk-show 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes tk-show {
+    from {
+      opacity: 0;
+      transform: translateY(9px) scale(0.983);
+    }
+  }
+}

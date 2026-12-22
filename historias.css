@@ -1,0 +1,61 @@
+#compartilhar {
+  background: radial-gradient(ellipse at 10% 45%, #174298, transparent 58%), linear-gradient(145deg, #071635, #0a2153);
+}
+#compartilhar .story { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#compartilhar .story-photo img {
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  border: 1px solid #ffffff40;
+}
+#compartilhar .momento {
+  inset: auto 5% 5%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffffed;
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 17px;
+  box-shadow: 0 8px 30px #04123426;
+  line-height: 1.3;
+}
+.momento strong {
+  font-size: clamp(19px,2vw,28px);
+  letter-spacing: -.04em;
+  color: #1453ce;
+  padding-right: 16px;
+  border-right: 1px solid #bfd1f0;
+}
+.momento b { font-size: 16px; }
+.momento small { display: block; font-size: 13px; color: #365170; font-weight: 500; margin-top: 3px; }
+.momentos { display: flex; gap: 20px; margin-top: 14px; border-bottom: 1px solid #ffffff33; }
+.momentos button {
+  color: #c7dcff;
+  min-height: 46px;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  font-size: 15px;
+}
+.momentos button[aria-pressed=true], .momentos button:hover { color: white; border-color: #64e0ff; }
+#compartilhar button:focus-visible { outline: 3px solid #80eeff; outline-offset: 2px; }
+#compartilhar .messages { min-height: 212px; align-content: start; }
+#compartilhar .story-copy small { line-height: 1.5; margin-left: 0; }
+@media(max-width: 900px) {
+  #compartilhar .story { grid-template-columns: minmax(0,1fr); gap: 24px; max-width: 600px; margin-inline: auto; }
+  #compartilhar .story-photo img { aspect-ratio: 1.5; }
+}
+@media(max-width: 560px) {
+  #compartilhar .momento { padding: 10px 12px; gap: 10px; border-radius: 12px; }
+  .momento strong { padding-right: 10px; }
+  .momento b, .momentos button { font-size: 14px; }
+  .momento small { font-size: 12px; }
+  #compartilhar .switcher button { padding: 10px 12px; font-size: 14px; }
+  #compartilhar .story-photo img { aspect-ratio: 1.29; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #compartilhar .story-photo img, #compartilhar .bubble { animation: chegada .4s ease-out backwards; }
+  #compartilhar .bot { animation-delay: .24s; }
+  @keyframes chegada { from { transform: translateY(10px); opacity: 0; } }
+}
+#compartilhar .story .bubble { opacity: 1 !important; }

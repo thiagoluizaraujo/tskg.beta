@@ -1,0 +1,29 @@
+# Tasking • Site institucional
+
+Abra index.html diretamente no navegador para visualizar. O site é estático e independente do banco e do servidor do aplicativo. Não requer instalação, compilação ou credenciais.
+
+## Publicação futura
+
+1. Publique apenas index.html, site.css, idiomas.js, site.js, galeria.css, galeria.js, historias.css, historias.js, movimento.css, movimento.js, robots.txt, sitemap.xml e assets/ na raiz de uma hospedagem estática. Preserve a estrutura e as licenças OFL.
+2. Configure taskingai.com.br com HTTPS e redirecione www para o endereço canônico. Use os registros de DNS fornecidos pela hospedagem. Preserve os registros de e-mail.
+3. Valide os destinos de Entrar e Começar grátis. Ambos apontam para https://taskingai.app/ conforme a configuração do produto. Os links de termos e privacidade usam /legal/ nesse domínio. Caso o endereço do app mude, atualize index.html.
+4. Confirme a existência da caixa comercial@taskingai.com.br e faça um teste de recebimento. O endereço está em index.html. site.js o lê para montar o link mailto. O visitante deve enviar a mensagem no próprio aplicativo de e-mail. Sem cliente configurado, pode copiar o endereço. Não existe envio automático nem coleta de leads no servidor.
+5. Confira a disponibilidade do plano Free, a descrição dos recursos e os documentos legais no momento da publicação. Os exemplos de tarefas são ilustrativos, reiniciados ao recarregar. Não acessam microfone, IA ou contas reais.
+6. Confira caminhos, HTTPS, cache, fontes, links externos, indexação e contato em celular e desktop após a publicação.
+
+## Referências
+
+Marca e fontes locais do diretório public do tasking-app. Conteúdo revisado com base nas alterações de interface, assistente, fila e planos disponíveis em 21/12/2026. O compartilhamento está sinalizado como futuro recurso Premium. Antes de publicar, confirme preços e limites em COBRANCA.md, public/planos.html e COMPARTILHAMENTO.md. As capturas diaria.png, semanal.png e mensal.png usam uma agenda fictícia em servidor isolado.
+As histórias da família e do passeio são simulações com imagens geradas por IA, sem dados reais. Não apresentar como depoimentos. O compartilhamento não inclui dados de saúde. Os preços ficam recolhidos na entrada, mas continuam públicos no HTML.
+
+## Verificação local
+
+Com Node.js, Playwright e Chromium disponíveis, execute `node --test tests/site.test.cjs`. Os testes não fazem parte da publicação. As histórias usam WebP em 640 e 1280 px. Os originais historia-*.png e horizonte.png podem ficar fora da hospedagem.
+
+## Tema de Natal
+
+Inclua natal.css e assets/natal/ na publicação de dezembro. Para voltar ao visual padrão, retire apenas o link para natal.css no head de index.html. A troca é manual. Com o tema ativo, a praia aparece das 6h às 18h e o calçadão à noite, conforme o relógio local do visitante. As paisagens e as adaptações dos mascotes sem cachecol foram geradas por IA.
+
+## Idiomas
+
+Use o seletor no cabeçalho ou abra index.html?lang=pt, index.html?lang=en ou index.html?lang=es. O parâmetro tem prioridade sobre a preferência salva pelo seletor. As traduções de textos e interações ficam em idiomas.js. Ao editar uma frase em português, atualize também a chave correspondente. As capturas do aplicativo permanecem em português e os preços em reais.
