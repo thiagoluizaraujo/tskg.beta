@@ -92,7 +92,7 @@ const scenes = [
     translate("Vou lembrar você todo sábado."),
     [[translate("Regar as plantas"), translate("Sábado · 9h")]],
   ],
-  ["ideia", translate("Me lembra de estudar pra prova na quinta às sete da noite."), translate("Separei esse horário na sua agenda."), [[translate("Estudar para a prova"), translate("Quinta · 19h")]]],
+  ["ideia", translate("Tenho prova na sexta. Como divido o estudo em duas noites?"), translate("Que tal revisar na quarta e praticar na quinta? No app, você aprova o plano antes de salvar."), [[translate("Revisar a matéria"), translate("Quarta · 19h")], [translate("Resolver exercícios"), translate("Quinta · 19h")]]],
   ["agenda", translate("Hoje preciso buscar as crianças às cinco da tarde."), translate("Anotei para hoje às 17h."), [[translate("Buscar as crianças"), translate("Hoje · 17h")]]],
 ];
 let current = 0;

@@ -94,6 +94,9 @@ test("Idiomas no cabeçalho, preferência e conteúdo interativo", async (t) => 
     assert.ok((await page.innerText("#suggest")).includes(reminder));
     await page.click('button[data-scene="2"]');
     assert.ok((await page.innerText("#tasks")).includes(task));
+    await page.click('button[data-scene="3"]');
+    assert.ok((await page.innerText("#tasks")).includes({pt:"Resolver exercícios",en:"Do practice exercises",es:"Hacer ejercicios"}[code]));
+    assert.ok((await page.innerText("#duvidas")).includes({pt:"Como acompanho um objetivo?",en:"How do I track a goal?",es:"¿Cómo sigo un objetivo?"}[code]));
     await page.click('[data-mode="semanal"]');
     await page.click("#view-semanal");
     assert.equal(await page.innerText("#tk-gallery-title"), gallery);

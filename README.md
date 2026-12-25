@@ -13,8 +13,8 @@ Abra index.html diretamente no navegador para visualizar. O site é estático e 
 
 ## Referências
 
-Marca e fontes locais do diretório public do tasking-app. Conteúdo revisado com base nas alterações de interface, assistente, fila e planos disponíveis em 21/12/2026. O compartilhamento está sinalizado como futuro recurso Premium. Antes de publicar, confirme preços e limites em COBRANCA.md, public/planos.html e COMPARTILHAMENTO.md. As capturas diaria.png, semanal.png e mensal.png usam uma agenda fictícia em servidor isolado.
-As histórias da família e do passeio são simulações com imagens geradas por IA, sem dados reais. Não apresentar como depoimentos. O compartilhamento não inclui dados de saúde. Os preços ficam recolhidos na entrada, mas continuam públicos no HTML.
+Marca e fontes locais do diretório public do tasking-app. Conteúdo revisado com base nas alterações de interface, assistente, fila e planos disponíveis em 25/12/2026. O compartilhamento está sinalizado como futuro recurso Premium. Antes de publicar, confirme preços e limites em COBRANCA.md, public/planos.html e COMPARTILHAMENTO.md. As capturas diaria.png, semanal.png e mensal.png usam uma agenda fictícia em servidor isolado.
+As histórias da família e do passeio são simulações com imagens geradas por IA, sem dados reais. Não apresentar como depoimentos. Agendas de saúde exigem autorização do titular. Pesquisa na conversa exige confirmação. Avisos pelo WhatsApp dependem da configuração do serviço. Os preços ficam recolhidos na entrada, mas continuam públicos no HTML.
 
 ## Verificação local
 

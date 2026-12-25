@@ -1,4 +1,22 @@
 const translations = {
+  "Peça “deixa o app mais simples” para ver só o dia de hoje com botões maiores. Em Aparência e leitura, ajuste o tamanho da letra, o contraste e a leitura em voz alta.": ["Ask in Portuguese for simple mode to see just today with larger buttons. In Appearance and reading, adjust text size, contrast and reading aloud.","Pide en portugués el modo simple para ver solo el día de hoy con botones más grandes. En Apariencia y lectura, ajusta la letra, el contraste y la lectura en voz alta."],
+  "Como deixo a tela mais simples?": ["How do I simplify the screen?","¿Cómo simplifico la pantalla?"],
+  "Se a opção estiver disponível em Minha conta, abra Avisos, cadastre seu número e ative os lembretes ou o resumo do dia. O Tasking não lê respostas pelo WhatsApp.": ["If available, open Notifications in My account, add your number and enable reminders or a daily summary. Tasking doesn’t read WhatsApp replies.","Si está disponible, abre Avisos en Mi cuenta, añade tu número y activa los recordatorios o el resumen diario. Tasking no lee las respuestas por WhatsApp."],
+  "Posso receber avisos pelo WhatsApp?": ["Can I get WhatsApp reminders?","¿Puedo recibir avisos por WhatsApp?"],
+  "Experimente “revise minha semana”, “me ajude a começar esta tarefa” ou “como me preparo para a reunião?”. Se precisar pesquisar na internet, o Tasking pede sua confirmação e mostra as fontes da pesquisa.": ["In Portuguese, ask Tasking to review your week, help you start a task or prepare for a meeting. For web searches, Tasking asks for confirmation and shows its sources.","Pídele en portugués que revise tu semana, te ayude a empezar una tarea o a preparar una reunión. Para buscar en internet, Tasking pide confirmación y muestra las fuentes."],
+  "O que posso pedir na conversa?": ["What can I ask in chat?","¿Qué puedo pedir en el chat?"],
+  "Conte o que quer alcançar e até quando. O Tasking propõe etapas. Depois de aprovar o plano, abra Objetivos para registrar o progresso e ajustar os próximos passos.": ["Describe your goal and deadline. Tasking suggests steps. Once you approve the plan, open Goals to track progress and adjust the next steps.","Describe tu objetivo y el plazo. Tasking propone etapas. Tras aprobar el plan, abre Objetivos para registrar avances y ajustar los próximos pasos."],
+  "Como acompanho um objetivo?": ["How do I track a goal?","¿Cómo sigo un objetivo?"],
+  "Resolver exercícios": ["Do practice exercises","Hacer ejercicios"],
+  "Quarta · 19h": ["Wednesday · 7 pm","Miércoles · 19:00"],
+  "Revisar a matéria": ["Review the material","Repasar el temario"],
+  "Que tal revisar na quarta e praticar na quinta? No app, você aprova o plano antes de salvar.": ["How about reviewing on Wednesday and practising on Thursday? In the app, you approve the plan before saving.","¿Repasamos el miércoles y practicamos el jueves? En la app, apruebas el plan antes de guardarlo."],
+  "Tenho prova na sexta. Como divido o estudo em duas noites?": ["I have an exam on Friday. How can I split my study time over two evenings?","Tengo un examen el viernes. ¿Cómo reparto el estudio en dos noches?"],
+  "Para compartilhar uma agenda de saúde, o titular precisa autorizar. Se retirar a autorização, os convidados perdem o acesso e as tarefas ficam salvas.": ["Sharing a health calendar requires the owner’s permission. If the owner withdraws permission, guests lose access and tasks stay saved.","Compartir una agenda de salud requiere el permiso de su titular. Si lo retira, los invitados pierden el acceso y las tareas se conservan."],
+  "Peça “planeja meu dia”. O Tasking sugere horários livres para as tarefas sem hora marcada. Você decide se aceita.": ["Say “plan my day” in Portuguese. Tasking suggests free slots for unscheduled tasks. You decide whether to accept.","Pide en portugués que organice tu día. Tasking propone huecos para las tareas sin hora. Tú decides si aceptas."],
+  "Planeje seu dia": ["Plan your day","Planifica tu día"],
+  "Do lembrete ao plano de ação.": ["From a reminder to an action plan.","Del recordatorio al plan de acción."],
+  "Me conte em português o que você quer fazer. Eu ajudo a dividir seu objetivo em etapas e a encontrar tempo na agenda.": ["Tell me in Portuguese what you want to do. I’ll help you break your goal into steps and find time on your calendar.","Cuéntame en portugués qué quieres hacer. Te ayudo a dividir tu objetivo en pasos y a encontrar tiempo en tu agenda."],
   "Pular para o conteúdo": ["Skip to content","Saltar al contenido"],
   "Recursos": ["Features","Funciones"],
   "Agenda": ["Calendar","Agenda"],
@@ -10,7 +28,6 @@ const translations = {
   "Oi, eu sou o Tasking!": ["Hi, I’m Tasking!","¡Hola, soy Tasking!"],
   "Vamos organizar": ["Let’s plan","¿Organizamos"],
   "seu dia juntos?": ["your day together.","tu día juntos?"],
-  "Fale ou escreva em português. Eu organizo suas tarefas e compromissos e te lembro na hora certa.": ["Speak or type in Portuguese. I’ll organize your tasks and appointments and remind you when it’s time.","Habla o escribe en portugués. Organizo tus tareas y citas y te aviso a tiempo."],
   "Começar grátis": ["Start for free","Empezar gratis"],
   "Testar agora": ["Try it now","Probar ahora"],
   "10 conversas com IA por dia": ["10 AI chats a day","10 chats con IA al día"],
@@ -37,12 +54,9 @@ const translations = {
   "Anotei na sua agenda!": ["I’ve added it to your calendar!","¡Lo anoté en tu agenda!"],
   "Começar grátis →": ["Start for free →","Empezar gratis →"],
   "Reiniciar exemplo": ["Reset example","Reiniciar ejemplo"],
-  "Do primeiro lembrete à semana inteira.": ["From your first reminder to your whole week.","Desde tu primer recordatorio hasta toda la semana."],
   "Fale do seu jeito": ["Use your own words","Habla a tu manera"],
   "“Dentista amanhã às três.” O Tasking transforma sua frase em uma tarefa com dia e horário.": ["“Dentist tomorrow at three.” Tasking turns your words into a task with a date and time.","«Dentista mañana a las tres». Tasking convierte tu frase en una tarea con fecha y hora."],
   "Ver exemplo": ["See example","Ver ejemplo"],
-  "Veja sua agenda": ["Check your calendar","Consulta tu agenda"],
-  "Alterne entre dia, semana e mês. Conecte o Google Agenda ou o Outlook para reunir seus compromissos.": ["Switch between day, week and month. Connect Google Calendar or Outlook to see your appointments in one place.","Alterna entre día, semana y mes. Conecta Google Calendar u Outlook para reunir tus citas."],
   "Lembre na hora certa": ["Get timely reminders","Recibe avisos a tiempo"],
   "Escolha quando receber avisos, programe tarefas recorrentes e comece o dia com um resumo.": ["Choose when to get alerts, schedule recurring tasks and start your day with a summary.","Elige cuándo recibir avisos, programa tareas recurrentes y empieza el día con un resumen."],
   "Conheça a agenda": ["Explore the calendar","Conoce la agenda"],
@@ -83,7 +97,6 @@ const translations = {
   "Anotei": ["I’ve added","Anoté"],
   "9h30 · Encontro na praça": ["9:30 am · Meet in the square","9:30 · Encuentro en la plaza"],
   "na agenda compartilhada. A Clara também pode ver.": ["to the shared calendar. Clara can see it too.","en la agenda compartida. Clara también puede verlo."],
-  "Informações de saúde, como medicação e consultas, ficam fora do compartilhamento nesta versão.": ["Health information, including medication and appointments, is excluded from sharing in this version.","En esta versión no se comparten datos de salud, como medicamentos y consultas."],
   "Você escolhe quem pode ver ou editar.": ["You choose who can view or edit.","Tú eliges quién puede ver o editar."],
   "Só quem compartilha precisa do Premium. Convidados também podem participar com o plano Free.": ["Only the person sharing needs Premium. Guests can join on the Free plan.","Solo quien comparte necesita Premium. Los invitados pueden participar con el plan Free."],
   "Falar com o comercial →": ["Contact sales →","Contactar con ventas →"],
@@ -180,8 +193,6 @@ const translations = {
   "Vou lembrar você todo sábado.": ["I’ll remind you every Saturday.","Te lo recordaré cada sábado."],
   "Regar as plantas": ["Water the plants","Regar las plantas"],
   "Sábado · 9h": ["Saturday · 9 am","Sábado · 9:00"],
-  "Me lembra de estudar pra prova na quinta às sete da noite.": ["Remind me to study for the exam on Thursday at 7 pm.","Recuérdame estudiar para el examen el jueves a las siete de la tarde."],
-  "Separei esse horário na sua agenda.": ["I’ve blocked off that time for you.","Reservé ese horario en tu agenda."],
   "Quinta · 19h": ["Thursday · 7 pm","Jueves · 19:00"],
   "Hoje preciso buscar as crianças às cinco da tarde.": ["I need to pick up the kids at five this afternoon.","Hoy tengo que recoger a los niños a las cinco de la tarde."],
   "Anotei para hoje às 17h.": ["Added for today at 5 pm.","Lo anoté para hoy a las 17:00."],
@@ -282,7 +293,7 @@ if (language !== "pt") {
   document.title = language === "en"
     ? "Tasking | Plan your tasks and calendar with voice and AI"
     : "Tasking | Organiza tus tareas y agenda con voz e IA";
-  document.querySelector('meta[name="description"]').content = translate("Fale ou escreva em português. Eu organizo suas tarefas e compromissos e te lembro na hora certa.");
+  document.querySelector('meta[name="description"]').content = translate("Me conte em português o que você quer fazer. Eu ajudo a dividir seu objetivo em etapas e a encontrar tempo na agenda.");
   document.getElementById("screenLanguage").hidden = false;
   localizeContent(document.body);
 }
