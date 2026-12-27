@@ -1699,3 +1699,6 @@ nav {
   .bar .login svg { display: none; }
   .bar .actions { gap: 5px; }
 }
+
+.site-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#email-alternativo[hidden]{display:none}

@@ -2,6 +2,8 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://taskingai.app; form-action 'none'; frame-src 'none'; worker-src 'none'" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Tasking | Agenda pessoal e profissional com IA</title>
     <meta
@@ -1019,7 +1021,7 @@
             </div>
             <small id="copied" role="status"></small>
           </div>
-          <form id="form">
+          <form id="form" method="post">
             <label
               >Assunto<select id="plan-select">
                 <option value="">Contato comercial</option>
@@ -1052,6 +1054,7 @@
                 placeholder="Conte um pouco sobre sua equipe e sua dúvida."
               ></textarea>
             </label>
+            <label class="site-trap" aria-hidden="true">Website<input id="site-url" type="text" tabindex="-1" autocomplete="off" /></label>
             <label id="wa-choice" hidden
               ><input type="checkbox" id="wa-opt" />Quero receber informações
               sobre este plano pelo WhatsApp.</label
@@ -1081,6 +1084,7 @@
               >O envio é feito no seu aplicativo de e-mail. Este site não salva
               os dados do formulário.</small
             >
+            <a id="email-alternativo" class="policy-link" hidden></a>
           </form>
         </div>
       </section>

@@ -164,7 +164,22 @@ const originalNote = note.textContent;
 const tr = (pt, en, es) =>
   language === "en" ? en : language === "es" ? es : pt;
 let sending = false;
+const fallback = get("email-alternativo");
+function offerEmail() {
+  fallback.textContent = tr(
+    "Abrir e-mail para o comercial",
+    "Email sales",
+    "Escribir a ventas",
+  );
+  fallback.href =
+    "mailto:" +
+    address +
+    "?subject=" +
+    encodeURIComponent("Tasking Profissional " + planSelect.value);
+  fallback.hidden = false;
+}
 function syncPlan() {
+  fallback.hidden = true;
   const pro = !!planSelect.value;
   get("wa-choice").hidden = !pro;
   if (!pro) consent.checked = false;
@@ -203,7 +218,8 @@ planSelect.onchange = () => {
 consent.onchange = syncPlan;
 form.onsubmit = async (e) => {
   e.preventDefault();
-  if (sending) return;
+  if (sending || get("site-url").value) return;
+  fallback.hidden = true;
   const data = new FormData(form);
   for (const key of [
     "nome",
@@ -241,6 +257,7 @@ form.onsubmit = async (e) => {
       }
     }
     if (location.protocol === "file:") {
+      offerEmail();
       note.textContent = tr(
         "Para enviar, abra o site via HTTP ou HTTPS. Na prévia em arquivo, use o e-mail do comercial.",
         "Open the site over HTTP or HTTPS to send. In file preview, use the sales email.",
@@ -248,9 +265,7 @@ form.onsubmit = async (e) => {
       );
       return;
     }
-    const base = ["localhost", "127.0.0.1"].includes(location.hostname)
-      ? location.protocol + "//" + location.hostname + ":3000"
-      : "https://taskingai.app";
+    const base = "https://taskingai.app";
     const payload = {
       plano: planSelect.value,
       idioma: language,
@@ -264,14 +279,39 @@ form.onsubmit = async (e) => {
     send.disabled = true;
     note.textContent = tr("Enviando…", "Sending…", "Enviando…");
     try {
+      const check = await fetch(base + "/api/site/planos", {
+        credentials: "omit",
+        redirect: "error",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(5000),
+      })
+        .then(
+          async (r) => r.ok && (await r.json()).servico === "tasking-planos-v1",
+        )
+        .catch(() => false);
+      if (!check) {
+        offerEmail();
+        note.textContent =
+          tr(
+            "Envio automático indisponível. Seus dados não foram enviados. Escreva para ",
+            "Automatic delivery unavailable. Your data was not sent. Email ",
+            "Envío automático no disponible. Tus datos no se enviaron. Escribe a ",
+          ) + address;
+        return;
+      }
       const res = await fetch(base + "/api/site/planos", {
         method: "POST",
         credentials: "omit",
+        redirect: "error",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(30000),
       });
       if (res.status === 429) {
+        offerEmail();
         note.textContent = tr(
           "Limite de pedidos atingido. Tente mais tarde.",
           "Request limit reached. Try later.",
@@ -282,6 +322,7 @@ form.onsubmit = async (e) => {
       if (res.status !== 202) throw Error();
       const result = await res.json();
       const failed = (payload.whatsapp || payload.mensagem) && !result.contato;
+      if (failed) offerEmail();
       if (!failed) {
         form.reset();
         syncPlan();
@@ -306,6 +347,7 @@ form.onsubmit = async (e) => {
               )
             : "");
     } catch {
+      offerEmail();
       note.textContent =
         tr(
           "Não foi possível confirmar o envio. Confira sua caixa de entrada ou escreva para ",

@@ -265,6 +265,12 @@ test("Planos por e-mail e consentimento opcional para WhatsApp", async (t) => {
   });
   p.setDefaultTimeout(5500);
   const requests = [];
+  let available = true;
+  const violations = [];
+  p.on("console", (m) => {
+    if (/violates|content security policy/i.test(m.text()))
+      violations.push(m.text());
+  });
   await p.route("https://taskingai.com.br/**", (route) => {
     const file = new URL(route.request().url()).pathname;
     if (file.includes("..")) return route.abort();
@@ -273,6 +279,12 @@ test("Planos por e-mail e consentimento opcional para WhatsApp", async (t) => {
     });
   });
   await p.route("https://taskingai.app/api/site/planos", (route) => {
+    if (route.request().method() === "GET")
+      return route.fulfill({
+        status: available ? 200 : 404,
+        headers: { "Access-Control-Allow-Origin": "https://taskingai.com.br" },
+        json: { servico: "tasking-planos-v1" },
+      });
     requests.push(route.request().postDataJSON());
     return route.fulfill({
       status: 202,
@@ -304,6 +316,16 @@ test("Planos por e-mail e consentimento opcional para WhatsApp", async (t) => {
     ],
   );
   assert.match(await p.innerText("#status"), /comercial/);
+
+  available = false;
+  await p.click("#form button");
+  await p.locator("#status").filter({ hasText: "indisponível" }).waitFor();
+  assert.equal(requests.length, 2);
+  assert.equal(
+    await p.getAttribute("#email-alternativo", "href"),
+    "mailto:comercial@taskingai.com.br?subject=Tasking%20Profissional%20Equipe",
+  );
+  assert.deepEqual(violations, []);
   await p.uncheck("#wa-opt");
   assert.equal(await p.inputValue("#wa-number"), "");
 });
