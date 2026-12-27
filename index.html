@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Tasking | Organize tarefas e agenda com voz e IA</title>
+    <title>Tasking | Agenda pessoal e profissional com IA</title>
     <meta
       name="description"
-      content="Me conte em português o que você quer fazer. Eu ajudo a dividir seu objetivo em etapas e a encontrar tempo na agenda."
+      content="Organize tarefas, objetivos e atendimentos com o Tasking, seu assistente pessoal e profissional em português."
     />
     <link rel="canonical" href="https://taskingai.com.br/" />
     <meta
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:description"
-      content="Planeje o dia, acompanhe objetivos e organize tarefas. Converse com o Tasking em português."
+      content="Organize tarefas, objetivos e atendimentos com o Tasking, seu assistente pessoal e profissional em português."
     />
     <meta
       property="og:image"
@@ -35,9 +35,23 @@
     <script defer src="movimento.js"></script>
     <meta property="og:url" content="https://taskingai.com.br/" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"WebApplication","name":"Tasking","url":"https://taskingai.app/","applicationCategory":"ProductivityApplication","inLanguage":"pt-BR","offers":{"@type":"Offer","name":"Free","price":"0","priceCurrency":"BRL"}}
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tasking",
+        "url": "https://taskingai.app/",
+        "applicationCategory": "ProductivityApplication",
+        "inLanguage": "pt-BR",
+        "offers": {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
     </script>
-    <link rel="stylesheet" href="natal.css" />
+    <link rel="stylesheet" href="profissional.css" />
+    <script defer src="profissional.js"></script>
   </head>
   <body id="inicio">
     <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -52,6 +66,7 @@
         /></a>
         <nav id="nav" aria-label="Principal">
           <a href="#recursos">Recursos</a><a href="#agenda">Agenda</a
+          ><a href="#profissional">Profissional</a
           ><a href="#compartilhar">Compartilhamento</a
           ><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
         </nav>
@@ -59,10 +74,10 @@
           <div class="language-picker">
             <span aria-hidden="true" id="language-code">PT</span>
             <select id="language" aria-label="Idioma">
-            <option value="pt" lang="pt-BR">Português</option>
-            <option value="en" lang="en">English</option>
-            <option value="es" lang="es">Español</option>
-          </select>
+              <option value="pt" lang="pt-BR">Português</option>
+              <option value="en" lang="en">English</option>
+              <option value="es" lang="es">Español</option>
+            </select>
           </div>
           <a href="https://taskingai.app/" class="login"
             >Entrar
@@ -96,7 +111,8 @@
             </div>
             <h1>Vamos organizar<br /><em>seu dia juntos?</em></h1>
             <p>
-              Me conte em português o que você quer fazer. Eu ajudo a dividir seu objetivo em etapas e a encontrar tempo na agenda.
+              Me conte em português o que você quer fazer. Eu ajudo a dividir
+              seu objetivo em etapas e a encontrar tempo na agenda.
             </p>
             <div class="buttons">
               <a class="btn" href="https://taskingai.app/"
@@ -299,14 +315,20 @@
           <div>
             <div class="label">Tasking na sua rotina</div>
             <h2>O que você quer organizar?</h2>
-            <p>Escolha uma situação e marque as tarefas na agenda. A simulação funciona sem microfone e sem cadastro.</p>
+            <p>
+              Escolha uma situação e marque as tarefas na agenda. A simulação
+              funciona sem microfone e sem cadastro.
+            </p>
             <div class="choices">
               <button data-scene="0" aria-pressed="true">
                 <svg aria-hidden="true" viewBox="0 0 24 24">
                   <path
                     d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v3"
                   /></svg
-                >Consulta no dentista<svg aria-hidden="true" viewBox="0 0 24 24">
+                >Consulta no dentista<svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
                   <path d="M4 12h16m-7-7 7 7-7 7" />
                 </svg></button
               ><button data-scene="1" aria-pressed="false">
@@ -322,15 +344,27 @@
                   <path
                     d="M18 9a6 6 0 1 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21q2 2 4 0"
                   /></svg
-                >Cuidar das plantas<svg
+                >Cuidar das plantas<svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button data-scene="3" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3ZM12 7v14" /></svg
+                >Estudar para a prova<svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                 >
                   <path d="M4 12h16m-7-7 7 7-7 7" />
                 </svg>
               </button>
-              <button data-scene="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3ZM12 7v14"/></svg>Estudar para a prova<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-              <button data-scene="4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Buscar as crianças<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              <button data-scene="4" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 12l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" /></svg
+                >Buscar as crianças<svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
             </div>
           </div>
           <div class="example">
@@ -348,7 +382,9 @@
               <div id="tasks"></div>
             </div>
             <p id="progressDemo" role="status"></p>
-            <a class="btn" id="startDemo" href="https://taskingai.app/" hidden>Começar grátis →</a>
+            <a class="btn" id="startDemo" href="https://taskingai.app/" hidden
+              >Começar grátis →</a
+            >
             <button id="reset">Reiniciar exemplo</button>
           </div>
         </div>
@@ -386,7 +422,8 @@
             ></span>
             <h3>Planeje seu dia</h3>
             <p>
-              Peça “planeja meu dia”. O Tasking sugere horários livres para as tarefas sem hora marcada. Você decide se aceita.
+              Peça “planeja meu dia”. O Tasking sugere horários livres para as
+              tarefas sem hora marcada. Você decide se aceita.
             </p>
             <a href="#demo" data-scene="1"
               >Ver exemplo
@@ -419,7 +456,9 @@
           <div>
             <div class="label">Conheça a agenda</div>
             <h2>Um dia de cada vez. Ou o mês inteiro.</h2>
-            <small id="screenLanguage" hidden>Telas do aplicativo em português.</small>
+            <small id="screenLanguage" hidden
+              >Telas do aplicativo em português.</small
+            >
             <div class="views" role="group" aria-label="Escolha a visualização">
               <button aria-pressed="true" data-mode="diaria">Diária</button
               ><button aria-pressed="false" data-mode="semanal">Semanal</button
@@ -469,6 +508,86 @@
           </div>
         </section>
       </div>
+      <section id="profissional" class="wrap block">
+        <div class="pro-intro">
+          <div class="label">Tasking Profissional</div>
+          <h2>Seu trabalho também merece um assistente.</h2>
+          <p>
+            Enquanto você cuida dos seus clientes, eu organizo os horários e
+            sugiro como aproveitar as vagas que aparecem.
+          </p>
+        </div>
+        <div class="pro-tabs" role="group" aria-label="Escolha uma profissão">
+          <button data-job="barbearia" aria-pressed="true">Barbearia</button>
+          <button data-job="aulas" aria-pressed="false">
+            Aulas particulares
+          </button>
+          <button data-job="pet" aria-pressed="false">Banho e tosa</button>
+        </div>
+        <div class="pro-stage">
+          <figure>
+            <img
+              id="pro-photo"
+              width="900"
+              height="900"
+              src="assets/pro-barbearia.webp"
+              alt="Rafael consulta o celular na barbearia"
+              loading="lazy"
+            />
+            <figcaption id="pro-name">Rafael · Barbeiro</figcaption>
+          </figure>
+          <div class="pro-content">
+            <div class="pro-top">
+              <span>Demonstração interativa</span
+              ><button id="pro-reset">Reiniciar</button>
+            </div>
+            <h3 id="pro-title">Um cliente cancelou. E agora?</h3>
+            <div id="pro-live" aria-live="polite" aria-atomic="true">
+              <div class="pro-talk">
+                <img
+                  src="assets/tasking-rosto.webp"
+                  width="48"
+                  height="48"
+                  alt="Tasking"
+                />
+                <div id="pro-speech"></div>
+              </div>
+              <div id="pro-slot"></div>
+            </div>
+            <div id="pro-actions"></div>
+          </div>
+        </div>
+        <p class="pro-note">
+          Cenas ilustrativas com imagens geradas por IA. A simulação não envia
+          mensagens nem faz reservas reais.
+        </p>
+        <div class="pro-services">
+          <div>
+            <h3>Do primeiro contato ao retorno</h3>
+            <p>
+              Cadastre seus serviços e clientes, acompanhe os resultados do mês
+              e gerencie pacotes de sessões e benefícios de fidelidade.
+            </p>
+          </div>
+          <div>
+            <h3>Uma agenda para cada profissional</h3>
+            <p>
+              A recepção organiza os horários da equipe. Cada profissional vê a
+              própria agenda, e o responsável pelo negócio acompanha as
+              comissões.
+            </p>
+          </div>
+        </div>
+        <div class="pro-contact">
+          <p>
+            Também para salões de beleza, personal trainers, estúdios de
+            fotografia e profissionais de estética.
+          </p>
+          <a class="btn" id="pro-lead" data-plan="Profissional" href="#contato"
+            >Quero o Tasking no meu negócio</a
+          >
+        </div>
+      </section>
       <section id="compartilhar">
         <div class="wrap block">
           <div class="center story-title">
@@ -494,7 +613,10 @@
             <div class="story-photo">
               <img
                 src="assets/historia-lucas-1280.webp"
-                srcset="assets/historia-lucas-640.webp 640w, assets/historia-lucas-1280.webp 1280w"
+                srcset="
+                  assets/historia-lucas-640.webp   640w,
+                  assets/historia-lucas-1280.webp 1280w
+                "
                 sizes="(max-width: 850px) 92vw, 520px"
                 width="1536"
                 height="1024"
@@ -560,7 +682,10 @@
             <div class="story-photo">
               <img
                 src="assets/historia-antonio-1280.webp"
-                srcset="assets/historia-antonio-640.webp 640w, assets/historia-antonio-1280.webp 1280w"
+                srcset="
+                  assets/historia-antonio-640.webp   640w,
+                  assets/historia-antonio-1280.webp 1280w
+                "
                 sizes="(max-width: 850px) 92vw, 520px"
                 width="1536"
                 height="1024"
@@ -624,7 +749,9 @@
                 </div>
               </div>
               <small
-                >Para compartilhar uma agenda de saúde, o titular precisa autorizar. Se retirar a autorização, os convidados perdem o acesso e as tarefas ficam salvas.</small
+                >Para compartilhar uma agenda de saúde, o titular precisa
+                autorizar. Se retirar a autorização, os convidados perdem o
+                acesso e as tarefas ficam salvas.</small
               >
             </div>
           </section>
@@ -648,6 +775,7 @@
             <span class="show-prices">Conhecer os planos</span
             ><span class="hide-prices">Ocultar os planos</span>
           </summary>
+          <h3 class="pro-sub">Uso pessoal</h3>
           <div class="cards">
             <article>
               <h3>Free</h3>
@@ -670,7 +798,9 @@
               <ul>
                 <li>Tudo do Free</li>
                 <li>Conversas com IA sob política de uso justo</li>
-                <li>Voz neural e 10 minutos de conversa ao vivo por mês</li>
+                <li>
+                  Voz neural e 30 minutos de entrada de voz na nuvem por mês
+                </li>
                 <li>Sugestões para o dia</li>
                 <li>Google Agenda, Outlook e importação de agendas</li>
               </ul>
@@ -702,6 +832,39 @@
             Confira as condições com o comercial antes de contratar. O Premium
             ainda não está à venda.
           </p>
+          <h3 class="pro-sub">Para o seu negócio</h3>
+          <p class="pro-blurb">
+            Os planos pessoais incluem até 30 atendimentos por mês para um
+            profissional. Para atender sem esse limite, consulte o comercial.
+          </p>
+          <div class="pro-options">
+            <article>
+              <h3>Profissional Solo</h3>
+              <p>Para quem trabalha por conta própria.</p>
+              <ul>
+                <li>Um profissional e atendimentos ilimitados</li>
+                <li>Até 300 avisos por mês</li>
+                <li>Fidelidade e pacotes de sessões</li>
+              </ul>
+              <a class="btn" href="#contato" data-plan="Solo"
+                >Consultar o Solo</a
+              >
+            </article>
+            <article>
+              <h3>Profissional Equipe</h3>
+              <p>Para negócios com vários profissionais.</p>
+              <ul>
+                <li>
+                  Três profissionais incluídos, com opção de adicionar mais
+                </li>
+                <li>Até 900 avisos por mês na configuração inicial</li>
+                <li>Agendas por profissional e relatórios de comissões</li>
+              </ul>
+              <a class="btn" href="#contato" data-plan="Equipe"
+                >Consultar o Equipe</a
+              >
+            </article>
+          </div>
         </details>
       </section>
       <section id="duvidas" class="wrap block">
@@ -719,19 +882,36 @@
         </details>
         <details>
           <summary>Como acompanho um objetivo?</summary>
-          <p>Conte o que quer alcançar e até quando. O Tasking propõe etapas. Depois de aprovar o plano, abra Objetivos para registrar o progresso e ajustar os próximos passos.</p>
+          <p>
+            Conte o que quer alcançar e até quando. O Tasking propõe etapas.
+            Depois de aprovar o plano, abra Objetivos para registrar o progresso
+            e ajustar os próximos passos.
+          </p>
         </details>
         <details>
           <summary>O que posso pedir na conversa?</summary>
-          <p>Experimente “revise minha semana”, “me ajude a começar esta tarefa” ou “como me preparo para a reunião?”. Se precisar pesquisar na internet, o Tasking pede sua confirmação e mostra as fontes da pesquisa.</p>
+          <p>
+            Experimente “revise minha semana”, “me ajude a começar esta tarefa”
+            ou “como me preparo para a reunião?”. Se precisar pesquisar na
+            internet, o Tasking pede sua confirmação e mostra as fontes da
+            pesquisa.
+          </p>
         </details>
         <details>
           <summary>Posso receber avisos pelo WhatsApp?</summary>
-          <p>Se a opção estiver disponível em Minha conta, abra Avisos, cadastre seu número e ative os lembretes ou o resumo do dia. O Tasking não lê respostas pelo WhatsApp.</p>
+          <p>
+            Se a opção estiver disponível em Minha conta, abra Avisos, cadastre
+            seu número e ative os lembretes ou o resumo do dia. O Tasking não lê
+            respostas pelo WhatsApp.
+          </p>
         </details>
         <details>
           <summary>Como deixo a tela mais simples?</summary>
-          <p>Peça “deixa o app mais simples” para ver só o dia de hoje com botões maiores. Em Aparência e leitura, ajuste o tamanho da letra, o contraste e a leitura em voz alta.</p>
+          <p>
+            Peça “deixa o app mais simples” para ver só o dia de hoje com botões
+            maiores. Em Aparência e leitura, ajuste o tamanho da letra, o
+            contraste e a leitura em voz alta.
+          </p>
         </details>
         <details>
           <summary>Preciso instalar o aplicativo?</summary>
@@ -757,6 +937,24 @@
           </p>
         </details>
         <details>
+          <summary>Meus clientes podem reservar pelo celular?</summary>
+          <p>
+            Com a página de reservas ativada, o cliente escolhe o serviço e o
+            horário pelo link do negócio e confirma o e-mail com um código. Os
+            avisos por WhatsApp dependem da configuração e da autorização do
+            cliente.
+          </p>
+        </details>
+        <details>
+          <summary>Como funcionam os limites de voz?</summary>
+          <p>
+            O Free usa a voz do navegador. Plus e Premium têm 30 minutos mensais
+            de entrada de voz na nuvem e 15 mil caracteres de leitura neural.
+            Solo e Equipe têm 90 minutos e 45 mil caracteres. Nos planos pagos,
+            pacotes avulsos valem 12 meses e são usados após a franquia mensal.
+          </p>
+        </details>
+        <details>
           <summary>Como uso o Tasking na minha empresa?</summary>
           <p>
             Fale com nosso comercial sobre o número de pessoas, as agendas que
@@ -766,9 +964,19 @@
         </details>
       </section>
       <section class="invite wrap">
-        <img src="assets/tasking-comemorando.webp" alt="" loading="lazy" width="200" height="200" />
-        <div><h2>Vamos organizar seu dia juntos?</h2>
-          <p>Comece com um lembrete. O plano gratuito inclui tarefas ilimitadas e 10 conversas com IA por dia.</p>
+        <img
+          src="assets/tasking-comemorando.webp"
+          alt=""
+          loading="lazy"
+          width="200"
+          height="200"
+        />
+        <div>
+          <h2>Vamos organizar seu dia juntos?</h2>
+          <p>
+            Comece com um lembrete. O plano gratuito inclui tarefas ilimitadas e
+            10 conversas com IA por dia.
+          </p>
         </div>
         <a class="btn" href="https://taskingai.app/">Começar grátis →</a>
       </section>

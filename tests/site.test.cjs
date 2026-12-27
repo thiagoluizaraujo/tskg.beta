@@ -7,11 +7,16 @@ const { chromium } = require("playwright");
 test("Navegação, demonstração e layout do Tasking", async (t) => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
   const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
-  page.on("requestfailed", r => errors.push(r.url()));
-  await page.goto(pathToFileURL(path.resolve(__dirname, "../index.html")).href + "#planos");
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("requestfailed", (r) => errors.push(r.url()));
+  await page.goto(
+    pathToFileURL(path.resolve(__dirname, "../index.html")).href + "#planos",
+  );
   assert.ok(await page.isVisible("#prices article"));
   await page.click("#menu");
   assert.ok(await page.isVisible("#nav a:focus"));
@@ -19,7 +24,8 @@ test("Navegação, demonstração e layout do Tasking", async (t) => {
   assert.ok(await page.isVisible("#menu:focus"));
   for (const i of [1, 2, 3, 4, 0]) {
     await page.click('button[data-scene="' + i + '"]');
-    for (const box of await page.locator("#tasks input").all()) await box.check();
+    for (const box of await page.locator("#tasks input").all())
+      await box.check();
     assert.ok(await page.isVisible("#startDemo"));
     await page.click("#reset");
     assert.ok(await page.isHidden("#startDemo"));
@@ -33,7 +39,10 @@ test("Navegação, demonstração e layout do Tasking", async (t) => {
   await page.keyboard.press("Escape");
   for (const width of [320, 375, 390, 768, 865, 1024, 1366]) {
     await page.setViewportSize({ width, height: 844 });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
   }
   assert.deepEqual(errors, []);
 });
@@ -47,42 +56,61 @@ test("A saudação original inicia um ciclo de oito aberturas", async (t) => {
   for (let i = 0; i <= 8; i++) {
     await page.goto(url);
     const text = (await page.innerText(".hero h1")).replace(/\s+/g, " ");
-    if (i === 0 || i === 8) assert.equal(text, "Vamos organizar seu dia juntos?");
+    if (i === 0 || i === 8)
+      assert.equal(text, "Vamos organizar seu dia juntos?");
     if (i < 8) assert.ok(!seen.has(text));
     seen.add(text);
     for (const width of [320, 390, 865, 1366, 1920]) {
-      await page.setViewportSize({width, height: 900});
-      const lines = await page.locator(".hero h1").evaluate(h => Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight)));
+      await page.setViewportSize({ width, height: 900 });
+      const lines = await page
+        .locator(".hero h1")
+        .evaluate((h) =>
+          Math.round(
+            h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight),
+          ),
+        );
       assert.equal(lines, 2, text + " @ " + width);
     }
   }
 });
 
-test("A orla muda às 18h e às 6h com a página aberta", async (t) => {
+test("Tema padrão no celular e no computador, inclusive em dezembro", async (t) => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ timezoneId: "America/Sao_Paulo" });
-  await page.clock.install({time: new Date("2026-12-24T17:59:45-03:00")});
+  const seasonal = [];
+  page.on("request", (req) => {
+    if (req.url().includes("/natal")) seasonal.push(req.url());
+  });
+  await page.clock.install({ time: new Date("2026-12-24T17:59:45-03:00") });
   await page.goto(pathToFileURL(path.resolve(__dirname, "../index.html")).href);
-  const scene = () => page.locator(".hero").evaluate(el => getComputedStyle(el).backgroundImage);
-  assert.match(await scene(), /dia.webp/);
-  await page.clock.fastForward(16000);
-  assert.match(await scene(), /noite.webp/);
-  await page.clock.fastForward(12 * 3600000);
-  assert.match(await scene(), /dia.webp/);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    const hero = page.locator(".hero");
+    assert.match(await hero.evaluate(el => getComputedStyle(el).backgroundImage), /gradient/);
+    const mascot = hero.locator(".helper");
+    await mascot.evaluate(el => el.decode());
+    assert.ok((await mascot.getAttribute("src")).endsWith("tasking-acenando.webp"));
+    assert.equal(await mascot.evaluate(el => getComputedStyle(el).content), "normal");
+    await page.clock.fastForward(16000);
+  }
+  assert.deepEqual(seasonal, []);
 });
 
 test("Idiomas no cabeçalho, preferência e conteúdo interativo", async (t) => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ reducedMotion: "reduce", viewport: {width: 320, height: 800} });
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    viewport: { width: 320, height: 800 },
+  });
   page.setDefaultTimeout(6000);
   const url = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
   await page.goto(url);
   for (const [code, label, reminder, task, gallery] of [
     ["en", "Sign in", "Reminder set", "Water the plants", "Weekly calendar"],
     ["es", "Entrar", "Te avisaré", "Regar las plantas", "Agenda semanal"],
-    ["pt", "Entrar", "Lembrete às", "Regar as plantas", "Agenda semanal"]
+    ["pt", "Entrar", "Lembrete às", "Regar as plantas", "Agenda semanal"],
   ]) {
     await page.selectOption("#language", code);
     await page.waitForURL(url + "?lang=" + code);
@@ -95,12 +123,115 @@ test("Idiomas no cabeçalho, preferência e conteúdo interativo", async (t) => 
     await page.click('button[data-scene="2"]');
     assert.ok((await page.innerText("#tasks")).includes(task));
     await page.click('button[data-scene="3"]');
-    assert.ok((await page.innerText("#tasks")).includes({pt:"Resolver exercícios",en:"Do practice exercises",es:"Hacer ejercicios"}[code]));
-    assert.ok((await page.innerText("#duvidas")).includes({pt:"Como acompanho um objetivo?",en:"How do I track a goal?",es:"¿Cómo sigo un objetivo?"}[code]));
+    assert.ok(
+      (await page.innerText("#tasks")).includes(
+        {
+          pt: "Resolver exercícios",
+          en: "Do practice exercises",
+          es: "Hacer ejercicios",
+        }[code],
+      ),
+    );
+    assert.ok(
+      (await page.innerText("#duvidas")).includes(
+        {
+          pt: "Como acompanho um objetivo?",
+          en: "How do I track a goal?",
+          es: "¿Cómo sigo un objetivo?",
+        }[code],
+      ),
+    );
     await page.click('[data-mode="semanal"]');
     await page.click("#view-semanal");
     assert.equal(await page.innerText("#tk-gallery-title"), gallery);
     await page.keyboard.press("Escape");
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      320,
+    );
   }
+});
+
+test("Tasking Profissional: três cenas, reservas, idiomas e contato", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage({ reducedMotion: "reduce" });
+  p.setDefaultTimeout(5500);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.on("requestfailed", (r) => errors.push(r.url()));
+  const url = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
+  const act = async (index = 0) =>
+    p.locator("#pro-actions button").nth(index).click();
+  for (const [language, barber] of [
+    ["pt", "Barbearia"],
+    ["en", "Barbershop"],
+    ["es", "Barbería"],
+  ]) {
+    await p.goto(url + "?lang=" + language);
+    assert.equal(await p.isVisible(".pro-options"), false);
+    for (const width of [320, 390, 768, 865, 1024, 1241, 1366, 1920]) {
+      await p.setViewportSize({ width, height: 840 });
+      assert.equal(
+        await p.evaluate(() => document.documentElement.scrollWidth),
+        width,
+      );
+    }
+    await p.setViewportSize({
+      width: language === "pt" ? 1280 : 390,
+      height: 850,
+    });
+    if (await p.isVisible("#menu")) await p.click("#menu");
+    await p.click('#nav a[href="#profissional"]');
+    assert.equal(await p.innerText("[data-job=barbearia]"), barber);
+    const photo = async () =>
+      p.locator("#pro-photo").evaluate((img) => img.decode());
+    await photo();
+    await act();
+    assert(!(await p.isVisible("#pro-slot.confirmed")));
+    await act();
+    assert(await p.isVisible("#pro-slot.confirmed"));
+    await p.click("[data-job=aulas]");
+    await photo();
+    for (const i of [0, 1]) {
+      await act(i);
+      assert.equal(
+        await p.innerText("#pro-slot strong"),
+        i ? "17:00 – 18:00" : "14:00 – 15:00",
+      );
+      await p.click("#pro-reset");
+    }
+    await p.click("[data-job=pet]");
+    await photo();
+    for (const i of [0, 1]) {
+      await act();
+      await act();
+      await act(i);
+      assert.equal(
+        await p.innerText("#pro-slot strong"),
+        i ? "13:00 – 14:00" : "09:00 – 10:00",
+      );
+      assert(!(await p.isVisible("#pro-slot.confirmed")));
+      await act();
+      assert(await p.isVisible("#pro-slot.confirmed"));
+      await act();
+    }
+    await p.click("#pro-lead");
+    assert(
+      (await p.inputValue("textarea")).includes(
+        await p.innerText("[data-job=pet]"),
+      ),
+    );
+    await p.click("#prices summary");
+    await p.click("[data-plan=Solo]");
+    assert.match(await p.inputValue("textarea"), /Solo/);
+    await p.fill("textarea", "Rascunho");
+    await p.click("[data-plan=Equipe]");
+    assert.equal(await p.inputValue("textarea"), "Rascunho");
+    assert.equal(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+      p.viewportSize().width,
+    );
+  }
+  assert.deepEqual(errors, []);
 });

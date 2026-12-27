@@ -1,4 +1,179 @@
 const translations = {
+
+  "Tasking Profissional": [
+    "Tasking for Business",
+    "Tasking Profesional"
+  ],
+  "Seu trabalho também merece um assistente.": [
+    "Your work deserves an assistant too.",
+    "Tu trabajo también merece un asistente."
+  ],
+  "Enquanto você cuida dos seus clientes, eu organizo os horários e sugiro como aproveitar as vagas que aparecem.": [
+    "While you focus on your clients, I organize your schedule and suggest ways to fill openings.",
+    "Mientras atiendes a tus clientes, organizo los horarios y te sugiero cómo aprovechar los huecos."
+  ],
+  "Barbearia": [
+    "Barbershop",
+    "Barbería"
+  ],
+  "Aulas particulares": [
+    "Private lessons",
+    "Clases particulares"
+  ],
+  "Banho e tosa": [
+    "Pet grooming",
+    "Peluquería canina"
+  ],
+  "Rafael · Barbeiro": [
+    "Rafael · Barber",
+    "Rafael · Barbero"
+  ],
+  "Demonstração interativa": [
+    "Interactive demo",
+    "Demo interactiva"
+  ],
+  "Reiniciar": [
+    "Restart",
+    "Reiniciar"
+  ],
+  "Um cliente cancelou. E agora?": [
+    "A client cancelled. What’s next?",
+    "Un cliente canceló. ¿Y ahora?"
+  ],
+  "Cenas ilustrativas com imagens geradas por IA. A simulação não envia mensagens nem faz reservas reais.": [
+    "Illustrative scenes with AI-generated images. This demo sends no messages and makes no real bookings.",
+    "Escenas ilustrativas con imágenes generadas por IA. La simulación no envía mensajes ni hace reservas reales."
+  ],
+  "Do primeiro contato ao retorno": [
+    "From first contact to the next visit",
+    "Del primer contacto a la próxima visita"
+  ],
+  "Cadastre seus serviços e clientes, acompanhe os resultados do mês e gerencie pacotes de sessões e benefícios de fidelidade.": [
+    "Add services and clients, track monthly results and manage session packages and loyalty rewards.",
+    "Registra servicios y clientes, consulta los resultados del mes y gestiona paquetes de sesiones y beneficios de fidelidad."
+  ],
+  "Uma agenda para cada profissional": [
+    "A calendar for each professional",
+    "Una agenda para cada profesional"
+  ],
+  "A recepção organiza os horários da equipe. Cada profissional vê a própria agenda, e o responsável pelo negócio acompanha as comissões.": [
+    "Reception manages team schedules. Each professional sees their own calendar, and the owner can review commissions.",
+    "La recepción organiza los horarios del equipo. Cada profesional ve su propia agenda y el responsable del negocio consulta las comisiones."
+  ],
+  "Também para salões de beleza, personal trainers, estúdios de fotografia e profissionais de estética.": [
+    "Also for hair salons, personal trainers, photography studios and beauty professionals.",
+    "También para salones de belleza, entrenadores personales, estudios de fotografía y profesionales de estética."
+  ],
+  "Quero o Tasking no meu negócio": [
+    "Get Tasking for my business",
+    "Quiero Tasking para mi negocio"
+  ],
+  "Para o seu negócio": [
+    "For your business",
+    "Para tu negocio"
+  ],
+  "Os planos pessoais incluem até 30 atendimentos por mês para um profissional. Para atender sem esse limite, consulte o comercial.": [
+    "Personal plans include up to 30 appointments per month for one professional. Contact sales for unlimited appointments.",
+    "Los planes personales incluyen hasta 30 citas al mes para un profesional. Consulta con ventas para citas ilimitadas."
+  ],
+  "Profissional Solo": [
+    "Professional Solo",
+    "Profesional Solo"
+  ],
+  "Para quem trabalha por conta própria.": [
+    "For independent professionals.",
+    "Para quienes trabajan por cuenta propia."
+  ],
+  "Um profissional e atendimentos ilimitados": [
+    "One professional and unlimited appointments",
+    "Un profesional y citas ilimitadas"
+  ],
+  "Até 300 avisos por mês": [
+    "Up to 300 notifications per month",
+    "Hasta 300 avisos al mes"
+  ],
+  "Fidelidade e pacotes de sessões": [
+    "Loyalty rewards and session packages",
+    "Fidelidad y paquetes de sesiones"
+  ],
+  "Consultar o Solo": [
+    "Ask about Solo",
+    "Consultar Solo"
+  ],
+  "Profissional Equipe": [
+    "Professional Team",
+    "Profesional Equipo"
+  ],
+  "Para negócios com vários profissionais.": [
+    "For businesses with multiple professionals.",
+    "Para negocios con varios profesionales."
+  ],
+  "Três profissionais incluídos, com opção de adicionar mais": [
+    "Three professionals included, with the option to add more",
+    "Tres profesionales incluidos, con opción de añadir más"
+  ],
+  "Até 900 avisos por mês na configuração inicial": [
+    "Up to 900 notifications per month on the base plan",
+    "Hasta 900 avisos al mes en el plan inicial"
+  ],
+  "Agendas por profissional e relatórios de comissões": [
+    "Individual calendars and commission reports",
+    "Agendas individuales e informes de comisiones"
+  ],
+  "Consultar o Equipe": [
+    "Ask about Team",
+    "Consultar Equipo"
+  ],
+  "Meus clientes podem reservar pelo celular?": [
+    "Can my clients book from a phone?",
+    "¿Mis clientes pueden reservar desde el móvil?"
+  ],
+  "Com a página de reservas ativada, o cliente escolhe o serviço e o horário pelo link do negócio e confirma o e-mail com um código. Os avisos por WhatsApp dependem da configuração e da autorização do cliente.": [
+    "With online booking enabled, clients choose a service and time through your link and verify their email with a code. WhatsApp alerts require setup and client permission.",
+    "Con las reservas activadas, los clientes eligen servicio y horario desde tu enlace y verifican su correo con un código. Los avisos por WhatsApp requieren configuración y permiso del cliente."
+  ],
+  "Como funcionam os limites de voz?": [
+    "How do voice limits work?",
+    "¿Cómo funcionan los límites de voz?"
+  ],
+  "O Free usa a voz do navegador. Plus e Premium têm 30 minutos mensais de entrada de voz na nuvem e 15 mil caracteres de leitura neural. Solo e Equipe têm 90 minutos e 45 mil caracteres. Nos planos pagos, pacotes avulsos valem 12 meses e são usados após a franquia mensal.": [
+    "Free uses your browser’s voice. Plus and Premium include 30 minutes of cloud speech input and 15,000 neural speech characters per month. Solo and Team include 90 minutes and 45,000 characters. On paid plans, one-time packs last 12 months and are used after the monthly allowance.",
+    "Free usa la voz del navegador. Plus y Premium incluyen al mes 30 minutos de entrada de voz en la nube y 15 mil caracteres de lectura neuronal. Solo y Equipo incluyen 90 minutos y 45 mil caracteres. En los planes de pago, los paquetes adicionales duran 12 meses y se usan después de agotar la cuota mensual."
+  ],
+  "Profissional": [
+    "Business",
+    "Profesional"
+  ],
+  "Escolha uma profissão": [
+    "Choose a profession",
+    "Elige una profesión"
+  ],
+  "Uso pessoal": [
+    "Personal use",
+    "Uso personal"
+  ],
+  "Voz neural e 30 minutos de entrada de voz na nuvem por mês": [
+    "Neural voice and 30 minutes of cloud speech input per month",
+    "Voz neuronal y 30 minutos de entrada de voz en la nube al mes"
+  ],
+  "Organize tarefas, objetivos e atendimentos com o Tasking, seu assistente pessoal e profissional em português.": [
+    "Organize tasks, goals and client appointments with Tasking, your Portuguese-speaking personal and business assistant.",
+    "Organiza tareas, objetivos y citas con Tasking, tu asistente personal y profesional en portugués."
+  ],
+  "Gostaria de conhecer o Tasking para o meu negócio.": [
+    "I’d like to learn about Tasking for my business.",
+    "Quiero conocer Tasking para mi negocio."
+  ],
+  "Gostaria de conhecer o plano Profissional Solo.": [
+    "I’d like to learn about the Professional Solo plan.",
+    "Quiero conocer el plan Profesional Solo."
+  ],
+  "Gostaria de conhecer o plano Profissional Equipe.": [
+    "I’d like to learn about the Professional Team plan.",
+    "Quiero conocer el plan Profesional Equipo."
+  ]
+,
+
   "Peça “deixa o app mais simples” para ver só o dia de hoje com botões maiores. Em Aparência e leitura, ajuste o tamanho da letra, o contraste e a leitura em voz alta.": ["Ask in Portuguese for simple mode to see just today with larger buttons. In Appearance and reading, adjust text size, contrast and reading aloud.","Pide en portugués el modo simple para ver solo el día de hoy con botones más grandes. En Apariencia y lectura, ajusta la letra, el contraste y la lectura en voz alta."],
   "Como deixo a tela mais simples?": ["How do I simplify the screen?","¿Cómo simplifico la pantalla?"],
   "Se a opção estiver disponível em Minha conta, abra Avisos, cadastre seu número e ative os lembretes ou o resumo do dia. O Tasking não lê respostas pelo WhatsApp.": ["If available, open Notifications in My account, add your number and enable reminders or a daily summary. Tasking doesn’t read WhatsApp replies.","Si está disponible, abre Avisos en Mi cuenta, añade tu número y activa los recordatorios o el resumen diario. Tasking no lee las respuestas por WhatsApp."],
@@ -111,7 +286,7 @@ const translations = {
   "Nos 3 primeiros meses. Depois, R$ 19,69/mês.": ["For the first 3 months. Then R$ 19,69/month.","Los primeros 3 meses. Después, R$ 19,69 al mes."],
   "Tudo do Free": ["Everything in Free","Todo lo incluido en Free"],
   "Conversas com IA sob política de uso justo": ["AI chats subject to fair use","Chats con IA sujetos a la política de uso justo"],
-  "Voz neural e 10 minutos de conversa ao vivo por mês": ["Neural voice and 10 minutes of live conversation per month","Voz neuronal y 10 minutos de conversación en vivo al mes"],
+
   "Sugestões para o dia": ["Daily suggestions","Sugerencias para el día"],
   "Google Agenda, Outlook e importação de agendas": ["Google Calendar, Outlook and calendar imports","Google Calendar, Outlook e importación de calendarios"],
   "Consultar o Plus": ["Ask about Plus","Consultar sobre Plus"],
@@ -291,9 +466,9 @@ languagePicker.addEventListener("change", () => {
 });
 if (language !== "pt") {
   document.title = language === "en"
-    ? "Tasking | Plan your tasks and calendar with voice and AI"
-    : "Tasking | Organiza tus tareas y agenda con voz e IA";
-  document.querySelector('meta[name="description"]').content = translate("Me conte em português o que você quer fazer. Eu ajudo a dividir seu objetivo em etapas e a encontrar tempo na agenda.");
+    ? "Tasking | Personal and business calendar with AI"
+    : "Tasking | Agenda personal y profesional con IA";
+  document.querySelector('meta[name="description"]').content = translate("Organize tarefas, objetivos e atendimentos com o Tasking, seu assistente pessoal e profissional em português.");
   document.getElementById("screenLanguage").hidden = false;
   localizeContent(document.body);
 }

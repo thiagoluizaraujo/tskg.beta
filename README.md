@@ -4,7 +4,7 @@ Abra index.html diretamente no navegador para visualizar. O site é estático e 
 
 ## Publicação futura
 
-1. Publique apenas index.html, site.css, idiomas.js, site.js, galeria.css, galeria.js, historias.css, historias.js, movimento.css, movimento.js, robots.txt, sitemap.xml e assets/ na raiz de uma hospedagem estática. Preserve a estrutura e as licenças OFL.
+1. Publique apenas index.html, site.css, idiomas.js, site.js, galeria.css, galeria.js, historias.css, historias.js, movimento.css, movimento.js, profissional.js, profissional.css, robots.txt, sitemap.xml e assets/ na raiz de uma hospedagem estática. Preserve a estrutura e as licenças OFL.
 2. Configure taskingai.com.br com HTTPS e redirecione www para o endereço canônico. Use os registros de DNS fornecidos pela hospedagem. Preserve os registros de e-mail.
 3. Valide os destinos de Entrar e Começar grátis. Ambos apontam para https://taskingai.app/ conforme a configuração do produto. Os links de termos e privacidade usam /legal/ nesse domínio. Caso o endereço do app mude, atualize index.html.
 4. Confirme a existência da caixa comercial@taskingai.com.br e faça um teste de recebimento. O endereço está em index.html. site.js o lê para montar o link mailto. O visitante deve enviar a mensagem no próprio aplicativo de e-mail. Sem cliente configurado, pode copiar o endereço. Não existe envio automático nem coleta de leads no servidor.
@@ -20,10 +20,14 @@ As histórias da família e do passeio são simulações com imagens geradas por
 
 Com Node.js, Playwright e Chromium disponíveis, execute `node --test tests/site.test.cjs`. Os testes não fazem parte da publicação. As histórias usam WebP em 640 e 1280 px. Os originais historia-*.png e horizonte.png podem ficar fora da hospedagem.
 
-## Tema de Natal
+## Tema padrão
 
-Inclua natal.css e assets/natal/ na publicação de dezembro. Para voltar ao visual padrão, retire apenas o link para natal.css no head de index.html. A troca é manual. Com o tema ativo, a praia aparece das 6h às 18h e o calçadão à noite, conforme o relógio local do visitante. As paisagens e as adaptações dos mascotes sem cachecol foram geradas por IA.
+O site usa o fundo azul e o mascote original durante todo o dia. Os arquivos sazonais natal.css e assets/natal/ estão inativos e podem ser omitidos da publicação.
 
 ## Idiomas
 
 Use o seletor no cabeçalho ou abra index.html?lang=pt, index.html?lang=en ou index.html?lang=es. O parâmetro tem prioridade sobre a preferência salva pelo seletor. As traduções de textos e interações ficam em idiomas.js. Ao editar uma frase em português, atualize também a chave correspondente. As capturas do aplicativo permanecem em português e os preços em reais.
+
+## Tasking Profissional
+
+As três cenas usam fotos geradas por IA e dados fictícios. A reserva, a lista de espera e as mensagens são simulações locais. A página de reservas e o WhatsApp dependem de ativação. Antes de publicar, confira as franquias, os pacotes de voz e a disponibilidade dos planos no catálogo vigente. Solo e Equipe ficam sob consulta. Execute os testes de site com Playwright disponível no NODE_PATH.

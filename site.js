@@ -1,22 +1,5 @@
 "use strict";
 
-// Horário local do visitante. Recalcula ao reabrir uma aba suspensa.
-function updateBeach() {
-  const hour = new Date().getHours();
-  document.documentElement.toggleAttribute("data-noite", hour >= 18 || hour < 6);
-}
-if (document.querySelector('link[href="natal.css"]')) {
-  updateBeach();
-  window.addEventListener("pageshow", updateBeach);
-  document.addEventListener("visibilitychange", updateBeach);
-  function nextMinute() {
-    setTimeout(() => {
-      updateBeach();
-      nextMinute();
-    }, 60000 - Date.now() % 60000);
-  }
-  nextMinute();
-}
 const greetings = [
   [translate("Vamos organizar"), translate("seu dia juntos?")],
   [translate("O que vamos"), translate("fazer hoje?")],
@@ -58,7 +41,7 @@ menu.onclick = () => {
   toggleNav(!nav.classList.contains("open"));
   if (nav.classList.contains("open")) nav.querySelector("a").focus();
 };
-document.addEventListener("focusin", ({target}) => {
+document.addEventListener("focusin", ({ target }) => {
   if (target !== menu && !nav.contains(target)) toggleNav(false);
 });
 document.addEventListener("click", (e) => {
@@ -92,8 +75,23 @@ const scenes = [
     translate("Vou lembrar você todo sábado."),
     [[translate("Regar as plantas"), translate("Sábado · 9h")]],
   ],
-  ["ideia", translate("Tenho prova na sexta. Como divido o estudo em duas noites?"), translate("Que tal revisar na quarta e praticar na quinta? No app, você aprova o plano antes de salvar."), [[translate("Revisar a matéria"), translate("Quarta · 19h")], [translate("Resolver exercícios"), translate("Quinta · 19h")]]],
-  ["agenda", translate("Hoje preciso buscar as crianças às cinco da tarde."), translate("Anotei para hoje às 17h."), [[translate("Buscar as crianças"), translate("Hoje · 17h")]]],
+  [
+    "ideia",
+    translate("Tenho prova na sexta. Como divido o estudo em duas noites?"),
+    translate(
+      "Que tal revisar na quarta e praticar na quinta? No app, você aprova o plano antes de salvar.",
+    ),
+    [
+      [translate("Revisar a matéria"), translate("Quarta · 19h")],
+      [translate("Resolver exercícios"), translate("Quinta · 19h")],
+    ],
+  ],
+  [
+    "agenda",
+    translate("Hoje preciso buscar as crianças às cinco da tarde."),
+    translate("Anotei para hoje às 17h."),
+    [[translate("Buscar as crianças"), translate("Hoje · 17h")]],
+  ],
 ];
 let current = 0;
 function show(i) {
@@ -119,9 +117,12 @@ function show(i) {
       box.addEventListener("change", () => {
         const count = get("tasks").querySelectorAll(":checked").length;
         const done = count === tasks.length;
-        get("progressDemo").textContent = done ? translate("Tudo feito! Que tal montar sua própria agenda?") : count + translate(" de ") + tasks.length + translate(" concluídas");
+        get("progressDemo").textContent = done
+          ? translate("Tudo feito! Que tal montar sua própria agenda?")
+          : count + translate(" de ") + tasks.length + translate(" concluídas");
         get("startDemo").hidden = !done;
-        get("pose").src = "assets/tasking-" + (done ? "comemorando" : pose) + ".webp";
+        get("pose").src =
+          "assets/tasking-" + (done ? "comemorando" : pose) + ".webp";
       });
       text.textContent = title;
       time.textContent = when;
@@ -146,7 +147,9 @@ get("copy").onclick = async () => {
     const sel = getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    get("copied").textContent = translate("Endereço selecionado. Use a opção Copiar.");
+    get("copied").textContent = translate(
+      "Endereço selecionado. Use a opção Copiar.",
+    );
   }
 };
 const form = get("form");
@@ -162,14 +165,17 @@ form.onsubmit = (e) => {
       return;
     }
   const body =
-    translate("Olá, equipe Tasking!") + "\r\n\r\n" +
+    translate("Olá, equipe Tasking!") +
+    "\r\n\r\n" +
     data.get("mensagem").trim() +
     "\r\n\r\n" +
     data.get("nome").trim() +
     "\r\n" +
     data.get("email").trim();
   get("status").textContent =
-    translate("Confira a mensagem e envie no seu aplicativo de e-mail. Se ele não abrir, escreva para ") +
+    translate(
+      "Confira a mensagem e envie no seu aplicativo de e-mail. Se ele não abrir, escreva para ",
+    ) +
     address +
     ".";
   location.href =
@@ -182,10 +188,15 @@ form.onsubmit = (e) => {
 };
 
 const viewDescriptions = {
-  diaria: translate("Veja o próximo compromisso e marque cada tarefa concluída."),
-  semanal:
-    translate("Compare os horários dos sete dias e encontre espaço para novos compromissos."),
-  mensal: translate("Confira feriados, entregas e compromissos do mês inteiro."),
+  diaria: translate(
+    "Veja o próximo compromisso e marque cada tarefa concluída.",
+  ),
+  semanal: translate(
+    "Compare os horários dos sete dias e encontre espaço para novos compromissos.",
+  ),
+  mensal: translate(
+    "Confira feriados, entregas e compromissos do mês inteiro.",
+  ),
 };
 const views = document.querySelectorAll("[data-mode]");
 views.forEach((button) =>
@@ -205,9 +216,20 @@ document.querySelectorAll("[data-plan]").forEach((link) =>
   link.addEventListener("click", () => {
     if (!message.value || message.value === suggestion) {
       suggestion =
-        link.dataset.plan === "Premium"
-          ? translate("Tenho interesse no Premium. Quero receber um aviso por e-mail quando a agenda compartilhada estiver disponível.")
-          : translate("Gostaria de conhecer as condições do plano Plus.");
+        link.dataset.plan === "Profissional"
+          ? translate("Gostaria de conhecer o Tasking para o meu negócio.") +
+            " (" +
+            link.dataset.segment +
+            ")"
+          : link.dataset.plan === "Solo"
+            ? translate("Gostaria de conhecer o plano Profissional Solo.")
+            : link.dataset.plan === "Equipe"
+              ? translate("Gostaria de conhecer o plano Profissional Equipe.")
+              : link.dataset.plan === "Premium"
+                ? translate(
+                    "Tenho interesse no Premium. Quero receber um aviso por e-mail quando a agenda compartilhada estiver disponível.",
+                  )
+                : translate("Gostaria de conhecer as condições do plano Plus.");
       message.value = suggestion;
       message.setCustomValidity("");
     }
@@ -223,11 +245,14 @@ document.querySelectorAll('a[href="#planos"]').forEach((link) =>
 
 // A agenda de exemplo não grava dados nem acessa a conta.
 const sampleRows = [...document.querySelectorAll(".dayrow input")];
-get("daydate").textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-}).format(new Date());
+get("daydate").textContent = new Intl.DateTimeFormat(
+  document.documentElement.lang,
+  {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  },
+).format(new Date());
 function updateSample() {
   const count = sampleRows.filter((input) => input.checked).length;
   const complete = count === sampleRows.length;
