@@ -177,7 +177,17 @@ test("Tasking Profissional: três cenas, reservas, idiomas e contato", async (t)
     ["es", "Barbería"],
   ]) {
     await p.goto(url + "?lang=" + language);
-    assert.equal(await p.isVisible(".pro-options"), false);
+    assert.equal(await p.isVisible(".pro-options"), true);
+    assert.deepEqual(
+      await p
+        .locator(".pro-options .price")
+        .evaluateAll((nodes) =>
+          nodes.map((n) => n.firstChild.textContent.trim()),
+        ),
+      ["R$ 0", "R$ 49,90", "R$ 99,90"],
+    );
+    assert.match(await p.innerText(".pro-options"), /19,90/);
+    assert.equal(await p.locator("#prices .price:visible").count(), 6);
     for (const width of [320, 390, 768, 865, 1024, 1241, 1366, 1920]) {
       await p.setViewportSize({ width, height: 840 });
       assert.equal(
@@ -230,6 +240,8 @@ test("Tasking Profissional: três cenas, reservas, idiomas e contato", async (t)
         await p.innerText("[data-job=pet]"),
       ),
     );
+    await p.click("#prices summary");
+    assert.equal(await p.isVisible(".pro-options"), false);
     await p.click("#prices summary");
     await p.click("[data-plan=Solo]");
     assert.match(await p.inputValue("textarea"), /Solo/);

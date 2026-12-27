@@ -1,4 +1,13 @@
 const translations = {
+"Equipe":["Team","Equipo"],
+"O atendimento profissional básico já está incluído em todos os planos pessoais.":["All personal plans already include basic appointment management.","Todos los planes personales incluyen la gestión básica de citas."],
+"Para começar a atender com o Tasking.":["For your first bookings with Tasking.","Para empezar a atender con Tasking."],
+"Um profissional":["One professional","Un profesional"],
+"Até 30 atendimentos por mês":["Up to 30 appointments per month","Hasta 30 citas al mes"],
+"Cadastro de clientes e serviços":["Client and service records","Registro de clientes y servicios"],
+"Uma sugestão por semana para o negócio":["One business suggestion per week","Una sugerencia semanal para el negocio"],
+"Três profissionais e atendimentos ilimitados":["Three professionals and unlimited appointments","Tres profesionales y citas ilimitadas"],
+"R$ 19,90 por profissional adicional ao mês":["R$ 19,90 per additional professional per month","R$ 19,90 al mes por cada profesional adicional"],
  "Assunto":["Subject","Asunto"],
  "Quero receber informações sobre este plano pelo WhatsApp.":["I want to receive information about this plan via WhatsApp.","Quiero recibir información sobre este plan por WhatsApp."],
  "WhatsApp com DDD":["WhatsApp with country code","WhatsApp con código de país"],

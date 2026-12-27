@@ -14,7 +14,7 @@ Abra index.html diretamente no navegador para visualizar. O site é estático e 
 ## Referências
 
 Marca e fontes locais do diretório public do tasking-app. Conteúdo revisado com base nas alterações de interface, assistente, fila e planos disponíveis em 25/12/2026. O compartilhamento está sinalizado como futuro recurso Premium. Antes de publicar, confirme preços e limites em COBRANCA.md, public/planos.html e COMPARTILHAMENTO.md. As capturas diaria.png, semanal.png e mensal.png usam uma agenda fictícia em servidor isolado.
-As histórias da família e do passeio são simulações com imagens geradas por IA, sem dados reais. Não apresentar como depoimentos. Agendas de saúde exigem autorização do titular. Pesquisa na conversa exige confirmação. Avisos pelo WhatsApp dependem da configuração do serviço. Os preços ficam recolhidos na entrada, mas continuam públicos no HTML.
+As histórias da família e do passeio são simulações com imagens geradas por IA, sem dados reais. Não apresentar como depoimentos. Agendas de saúde exigem autorização do titular. Pesquisa na conversa exige confirmação. Avisos pelo WhatsApp dependem da configuração do serviço. Os planos pessoais e profissionais aparecem abertos por padrão e podem ser recolhidos.
 
 ## Verificação local
 
@@ -30,4 +30,4 @@ Use o seletor no cabeçalho ou abra index.html?lang=pt, index.html?lang=en ou in
 
 ## Tasking Profissional
 
-As três cenas usam fotos geradas por IA e dados fictícios. A reserva, a lista de espera e as mensagens são simulações locais. A página de reservas e o WhatsApp dependem de ativação. Antes de publicar, confira as franquias, os pacotes de voz e a disponibilidade dos planos no catálogo vigente. Solo e Equipe ficam sob consulta. Execute os testes de site com Playwright disponível no NODE_PATH.
+As três cenas usam fotos geradas por IA e dados fictícios. A reserva, a lista de espera e as mensagens são simulações locais. A página de reservas e o WhatsApp dependem de ativação. Antes de publicar, confira as franquias, os pacotes de voz e a disponibilidade dos planos no catálogo vigente. Confira os preços de Solo, Equipe e do profissional adicional antes da publicação. Execute os testes de site com Playwright disponível no NODE_PATH.
