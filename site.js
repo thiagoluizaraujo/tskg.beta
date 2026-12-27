@@ -155,15 +155,169 @@ get("copy").onclick = async () => {
 const form = get("form");
 form.querySelector("button").disabled = false;
 form.addEventListener("input", (e) => e.target.setCustomValidity(""));
-form.onsubmit = (e) => {
+const planSelect = get("plan-select"),
+  consent = get("wa-opt"),
+  phone = get("wa-number"),
+  send = form.querySelector("button"),
+  note = get("status");
+const originalNote = note.textContent;
+const tr = (pt, en, es) =>
+  language === "en" ? en : language === "es" ? es : pt;
+let sending = false;
+function syncPlan() {
+  const pro = !!planSelect.value;
+  get("wa-choice").hidden = !pro;
+  if (!pro) consent.checked = false;
+  phone.required = pro && consent.checked;
+  phone.disabled = !phone.required;
+  get("wa-field").hidden = !phone.required;
+  if (!phone.required) phone.value = "";
+  message.required = !pro;
+  message.setCustomValidity("");
+  get("send-text").textContent = pro
+    ? tr(
+        "Receber plano por e-mail",
+        "Email me the plan",
+        "Recibir plan por correo",
+      )
+    : translate("Preparar e-mail");
+  get("message-label").textContent = pro
+    ? tr(
+        "Mensagem ao comercial (opcional)",
+        "Message to sales (optional)",
+        "Mensaje a ventas (opcional)",
+      )
+    : translate("Como podemos ajudar?");
+  note.textContent = pro
+    ? tr(
+        "Você recebe o plano por e-mail. Se deixar uma mensagem ou pedir contato, seus dados seguem para o comercial.",
+        "The plan is emailed to you. If you add a message or request contact, your details go to sales.",
+        "Recibirás el plan por correo. Si dejas un mensaje o solicitas contacto, tus datos se enviarán a ventas.",
+      )
+    : originalNote;
+}
+planSelect.onchange = () => {
+  if (message.value === suggestion) message.value = "";
+  syncPlan();
+};
+consent.onchange = syncPlan;
+form.onsubmit = async (e) => {
   e.preventDefault();
+  if (sending) return;
   const data = new FormData(form);
-  for (const [key, value] of data)
-    if (!value.trim()) {
+  for (const key of [
+    "nome",
+    "email",
+    ...(planSelect.value ? [] : ["mensagem"]),
+  ])
+    if (!data.get(key).trim()) {
       form.elements[key].setCustomValidity(translate("Preencha este campo."));
       form.reportValidity();
       return;
     }
+  if (planSelect.value) {
+    let tel = "";
+    if (consent.checked) {
+      const raw = phone.value.trim().replace(/[\s().-]/g, "");
+      tel = raw.startsWith("+")
+        ? raw
+        : /^\d{10,11}$/.test(raw)
+          ? "+55" + raw
+          : "+" + raw;
+      if (
+        !/^\+[1-9]\d{9,14}$/.test(tel) ||
+        (tel.startsWith("+55") &&
+          !/^\+55[1-9]{2}(?:9\d{8}|[2-5]\d{7})$/.test(tel))
+      ) {
+        phone.setCustomValidity(
+          tr(
+            "Informe o DDD e o número ou use o formato internacional com +.",
+            "Enter a valid number with country code and +.",
+            "Indica un número válido con + y código de país.",
+          ),
+        );
+        form.reportValidity();
+        return;
+      }
+    }
+    if (location.protocol === "file:") {
+      note.textContent = tr(
+        "Para enviar, abra o site via HTTP ou HTTPS. Na prévia em arquivo, use o e-mail do comercial.",
+        "Open the site over HTTP or HTTPS to send. In file preview, use the sales email.",
+        "Abre el sitio por HTTP o HTTPS para enviar. En la vista local, usa el correo de ventas.",
+      );
+      return;
+    }
+    const base = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? location.protocol + "//" + location.hostname + ":3000"
+      : "https://taskingai.app";
+    const payload = {
+      plano: planSelect.value,
+      idioma: language,
+      nome: data.get("nome").trim(),
+      email: data.get("email").trim(),
+      whatsapp: consent.checked,
+      telefone: tel,
+      mensagem: message.value === suggestion ? "" : message.value.trim(),
+    };
+    sending = true;
+    send.disabled = true;
+    note.textContent = tr("Enviando…", "Sending…", "Enviando…");
+    try {
+      const res = await fetch(base + "/api/site/planos", {
+        method: "POST",
+        credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.status === 429) {
+        note.textContent = tr(
+          "Limite de pedidos atingido. Tente mais tarde.",
+          "Request limit reached. Try later.",
+          "Límite alcanzado. Intenta más tarde.",
+        );
+        return;
+      }
+      if (res.status !== 202) throw Error();
+      const result = await res.json();
+      const failed = (payload.whatsapp || payload.mensagem) && !result.contato;
+      if (!failed) {
+        form.reset();
+        syncPlan();
+      }
+      note.textContent =
+        tr(
+          "Envio aceito. Confira seu e-mail e a pasta de spam.",
+          "Request accepted. Check your inbox and spam folder.",
+          "Envío aceptado. Revisa tu correo y la carpeta de spam.",
+        ) +
+        (failed
+          ? tr(
+              " Não conseguimos encaminhar seu pedido ao comercial. Escreva para ",
+              " Sales could not be notified. Email ",
+              " No pudimos avisar a ventas. Escribe a ",
+            ) + address
+          : payload.whatsapp
+            ? tr(
+                " Encaminhamos seu pedido de contato por WhatsApp.",
+                " We forwarded your WhatsApp contact request.",
+                " Enviamos tu solicitud de contacto por WhatsApp.",
+              )
+            : "");
+    } catch {
+      note.textContent =
+        tr(
+          "Não foi possível confirmar o envio. Confira sua caixa de entrada ou escreva para ",
+          "We couldn’t confirm sending. Check your inbox or email ",
+          "No pudimos confirmar el envío. Revisa tu correo o escribe a ",
+        ) + address;
+    } finally {
+      sending = false;
+      send.disabled = false;
+    }
+    return;
+  }
   const body =
     translate("Olá, equipe Tasking!") +
     "\r\n\r\n" +
@@ -212,8 +366,14 @@ views.forEach((button) =>
 );
 const message = form.elements.mensagem;
 let suggestion = "";
+syncPlan();
 document.querySelectorAll("[data-plan]").forEach((link) =>
   link.addEventListener("click", () => {
+    planSelect.value = ["Solo", "Equipe"].includes(link.dataset.plan)
+      ? link.dataset.plan
+      : "";
+    consent.checked = false;
+    syncPlan();
     if (!message.value || message.value === suggestion) {
       suggestion =
         link.dataset.plan === "Profissional"

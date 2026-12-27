@@ -847,7 +847,7 @@
                 <li>Fidelidade e pacotes de sessões</li>
               </ul>
               <a class="btn" href="#contato" data-plan="Solo"
-                >Consultar o Solo</a
+                >Receber o Solo por e-mail</a
               >
             </article>
             <article>
@@ -861,7 +861,7 @@
                 <li>Agendas por profissional e relatórios de comissões</li>
               </ul>
               <a class="btn" href="#contato" data-plan="Equipe"
-                >Consultar o Equipe</a
+                >Receber o Equipe por e-mail</a
               >
             </article>
           </div>
@@ -1006,6 +1006,13 @@
           </div>
           <form id="form">
             <label
+              >Assunto<select id="plan-select">
+                <option value="">Contato comercial</option>
+                <option value="Solo">Profissional Solo</option>
+                <option value="Equipe">Profissional Equipe</option>
+              </select></label
+            >
+            <label
               >Seu nome<input
                 name="nome"
                 required
@@ -1021,7 +1028,8 @@
                 autocomplete="email"
                 placeholder="voce@empresa.com.br" /></label
             ><label
-              >Como podemos ajudar?<textarea
+              ><span id="message-label">Como podemos ajudar?</span
+              ><textarea
                 name="mensagem"
                 required
                 maxlength="500"
@@ -1029,8 +1037,28 @@
                 placeholder="Conte um pouco sobre sua equipe e sua dúvida."
               ></textarea>
             </label>
+            <label id="wa-choice" hidden
+              ><input type="checkbox" id="wa-opt" />Quero receber informações
+              sobre este plano pelo WhatsApp.</label
+            >
+            <label id="wa-field" hidden
+              >WhatsApp com DDD<input
+                type="tel"
+                id="wa-number"
+                maxlength="24"
+                autocomplete="tel"
+                placeholder="+55 (11) 91234-5678"
+                disabled
+            /></label>
+            <a
+              class="policy-link"
+              href="https://taskingai.app/legal/privacidade.html"
+              target="_blank"
+              rel="noopener"
+              >Privacidade</a
+            >
             <button class="btn" disabled>
-              Preparar e-mail
+              <span id="send-text">Preparar e-mail</span>
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h16m-7-7 7 7-7 7" />
               </svg></button

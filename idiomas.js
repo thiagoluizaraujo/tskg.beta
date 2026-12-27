@@ -1,4 +1,9 @@
 const translations = {
+ "Assunto":["Subject","Asunto"],
+ "Quero receber informações sobre este plano pelo WhatsApp.":["I want to receive information about this plan via WhatsApp.","Quiero recibir información sobre este plan por WhatsApp."],
+ "WhatsApp com DDD":["WhatsApp with country code","WhatsApp con código de país"],
+ "Receber o Solo por e-mail":["Email me the Solo plan","Recibir Solo por correo"],
+ "Receber o Equipe por e-mail":["Email me the Team plan","Recibir Equipo por correo"],
 
   "Tasking Profissional": [
     "Tasking for Business",

@@ -342,3 +342,42 @@
   background: #ebfff7;
   border-color: #8ed8c4;
 }
+
+#plan-select {
+  margin-top: 6px;
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: #122654;
+  background: #fcfdff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #c6d2e7;
+}
+#wa-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+#wa-opt {
+  margin: 0;
+  flex: none;
+  padding: 0;
+}
+#form [hidden] {
+  display: none;
+}
+#form .policy-link {
+  font-size: 14px;
+  color: #1145aa;
+  text-decoration: underline;
+}
+#form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+#form #status {
+  overflow-wrap: anywhere;
+}

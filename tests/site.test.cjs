@@ -87,11 +87,19 @@ test("Tema padrão no celular e no computador, inclusive em dezembro", async (t)
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 850 });
     const hero = page.locator(".hero");
-    assert.match(await hero.evaluate(el => getComputedStyle(el).backgroundImage), /gradient/);
+    assert.match(
+      await hero.evaluate((el) => getComputedStyle(el).backgroundImage),
+      /gradient/,
+    );
     const mascot = hero.locator(".helper");
-    await mascot.evaluate(el => el.decode());
-    assert.ok((await mascot.getAttribute("src")).endsWith("tasking-acenando.webp"));
-    assert.equal(await mascot.evaluate(el => getComputedStyle(el).content), "normal");
+    await mascot.evaluate((el) => el.decode());
+    assert.ok(
+      (await mascot.getAttribute("src")).endsWith("tasking-acenando.webp"),
+    );
+    assert.equal(
+      await mascot.evaluate((el) => getComputedStyle(el).content),
+      "normal",
+    );
     await page.clock.fastForward(16000);
   }
   assert.deepEqual(seasonal, []);
@@ -234,4 +242,56 @@ test("Tasking Profissional: três cenas, reservas, idiomas e contato", async (t)
     );
   }
   assert.deepEqual(errors, []);
+});
+
+test("Planos por e-mail e consentimento opcional para WhatsApp", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const p = await browser.newPage({
+    viewport: { width: 390, height: 840 },
+    reducedMotion: "reduce",
+  });
+  p.setDefaultTimeout(5500);
+  const requests = [];
+  await p.route("https://taskingai.com.br/**", (route) => {
+    const file = new URL(route.request().url()).pathname;
+    if (file.includes("..")) return route.abort();
+    return route.fulfill({
+      path: path.join(__dirname, "..", file === "/" ? "index.html" : file),
+    });
+  });
+  await p.route("https://taskingai.app/api/site/planos", (route) => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({
+      status: 202,
+      headers: { "Access-Control-Allow-Origin": "https://taskingai.com.br" },
+      json: { contato: false },
+    });
+  });
+  await p.goto("https://taskingai.com.br/#planos");
+  for (const plan of ["Solo", "Equipe"]) {
+    await p.click("[data-plan=" + plan + "]");
+    assert.equal(await p.inputValue("#plan-select"), plan);
+    await p.fill("[name=nome]", "Ana");
+    await p.fill("[name=email]", "teste@example.org");
+    assert.ok(await p.isHidden("#wa-number"));
+    if (plan === "Equipe") {
+      await p.check("#wa-opt");
+      await p.click("#form button");
+      assert.equal(requests.length, 1);
+      await p.fill("#wa-number", "(11) 91234-5678");
+    }
+    await p.click("#form button");
+    await p.locator("#status").filter({ hasText: "Envio aceito" }).waitFor();
+  }
+  assert.deepEqual(
+    requests.map((x) => [x.plano, x.whatsapp, x.telefone]),
+    [
+      ["Solo", false, ""],
+      ["Equipe", true, "+5511912345678"],
+    ],
+  );
+  assert.match(await p.innerText("#status"), /comercial/);
+  await p.uncheck("#wa-opt");
+  assert.equal(await p.inputValue("#wa-number"), "");
 });
