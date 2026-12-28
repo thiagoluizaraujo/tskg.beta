@@ -95,6 +95,17 @@ for (const name of files) {
           throw Error("Recurso fora da lista: " + url);
     }
   }
-  fs.copyFileSync(file, path.join(out, name));
+  if (name === "index.html" && process.argv[4] === "--beta") {
+    // Altera somente a navegação do pacote beta. A API comercial mantém sua origem.
+    const html = data
+      .toString("utf8")
+      .replaceAll(
+        'href="https://taskingai.app/',
+        'href="https://qa.taskingai.app/',
+      );
+    fs.writeFileSync(path.join(out, name), html);
+  } else {
+    fs.copyFileSync(file, path.join(out, name));
+  }
 }
 console.log(files.length + " arquivos públicos validados");

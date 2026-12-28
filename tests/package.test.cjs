@@ -10,13 +10,34 @@ test("Publicação exclui arquivos extras e barra credencial fictícia, mídia i
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const src = path.resolve(__dirname, ".."),
     fixture = path.join(dir, "fixture");
-  const run = (input, out) =>
+  const run = (input, out, ...flags) =>
     spawnSync(
       process.execPath,
-      [path.join(src, ".github/package.cjs"), input, path.join(dir, out)],
+      [
+        path.join(src, ".github/package.cjs"),
+        input,
+        path.join(dir, out),
+        ...flags,
+      ],
       { encoding: "utf8" },
     );
   assert.equal(run(src, "fixture").status, 0);
+  assert.equal(run(src, "beta", "--beta").status, 0);
+  const html = (dirName) =>
+    fs.readFileSync(path.join(dir, dirName, "index.html"), "utf8");
+  const beta = html("beta");
+  assert.equal(beta.split('href="https://qa.taskingai.app/"').length - 1, 6);
+  for (const page of ["termos", "privacidade"]) {
+    assert.ok(
+      beta.includes('href="https://qa.taskingai.app/legal/' + page + '.html"'),
+    );
+  }
+  assert.ok(!beta.includes('href="https://taskingai.app/'));
+  assert.ok(!html("fixture").includes("qa.taskingai.app"));
+  assert.equal(
+    beta.replaceAll("qa.taskingai.app", "taskingai.app"),
+    html("fixture"),
+  );
   fs.writeFileSync(path.join(fixture, "assets", "extra.txt"), "extra");
   assert.equal(run(fixture, "public").status, 0);
   assert.equal(fs.existsSync(path.join(dir, "public/assets/extra.txt")), false);
