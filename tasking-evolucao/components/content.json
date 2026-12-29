@@ -1,0 +1,176 @@
+{
+  "faq": [
+    [
+      "Posso usar o Tasking de graça?",
+      "Sim. O plano Free permite organizar tarefas e usar o modo básico. Os recursos de IA e voz na nuvem dependem do plano e da disponibilidade."
+    ],
+    [
+      "Como acompanho um objetivo?",
+      "Conte o que quer alcançar e até quando. O Tasking propõe etapas. Depois de aprovar o plano, abra Objetivos para registrar o progresso e ajustar os próximos passos."
+    ],
+    [
+      "O que posso pedir na conversa?",
+      "Experimente “revise minha semana”, “me ajude a começar esta tarefa” ou “como me preparo para a reunião?”. Se precisar pesquisar na internet, o Tasking pede sua confirmação e mostra as fontes da pesquisa."
+    ],
+    [
+      "Posso receber avisos pelo WhatsApp?",
+      "Se a opção estiver disponível em Minha conta, abra Avisos, cadastre seu número e ative os lembretes ou o resumo do dia. O Tasking não lê respostas pelo WhatsApp."
+    ],
+    [
+      "Como deixo a tela mais simples?",
+      "Peça “deixa o app mais simples” para ver só o dia de hoje com botões maiores. Em Aparência e leitura, ajuste o tamanho da letra, o contraste e a leitura em voz alta."
+    ],
+    [
+      "Preciso instalar o aplicativo?",
+      "Você pode abrir o Tasking pelo navegador do celular ou computador. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela de início."
+    ],
+    [
+      "Posso usar sem microfone?",
+      "Sim. Digite um pedido em português ou preencha os detalhes da tarefa. Você escolhe quando usar a voz."
+    ],
+    [
+      "O que funciona sem internet?",
+      "Após acessar sua conta, você pode consultar dados já carregados e deixar novas tarefas na fila. Volte a se conectar para sincronizar, editar, concluir ou excluir."
+    ],
+    [
+      "Meus clientes podem reservar pelo celular?",
+      "Com a página de reservas ativada, o cliente escolhe o serviço e o horário pelo link do negócio e confirma o e-mail com um código. Os avisos por WhatsApp dependem da configuração e da autorização do cliente."
+    ],
+    [
+      "Como funcionam os limites de voz?",
+      "O Free usa a voz do navegador. Plus e Premium têm 30 minutos mensais de entrada de voz na nuvem e 15 mil caracteres de leitura neural. Solo e Equipe têm 90 minutos e 45 mil caracteres. Nos planos pagos, pacotes avulsos valem 12 meses e são usados após a franquia mensal."
+    ],
+    [
+      "Como uso o Tasking na minha empresa?",
+      "Fale com nosso comercial sobre o número de pessoas, as agendas que sua equipe usa e a necessidade de login corporativo. Vamos avaliar as opções para o seu caso."
+    ]
+  ],
+  "jobs": [
+    {
+      "name": "Rafael · Barbeiro",
+      "alt": "Rafael consulta o celular na barbearia",
+      "title": "Um cliente cancelou. E agora?",
+      "steps": [
+        [
+          "Rafael, abriu uma vaga amanhã às 15h. O Bruno está na lista de espera. Quer oferecer o horário?",
+          "15:00 – 15:30",
+          "Corte · Horário livre",
+          "Oferecer ao Bruno"
+        ],
+        [
+          "Na simulação, o convite foi enviado. Bruno tem 15 minutos para responder.",
+          "15:00 – 15:30",
+          "Aguardando resposta",
+          "Ver resposta do Bruno"
+        ],
+        [
+          "Bruno aceitou! O corte entrou na agenda de amanhã.",
+          "15:00 – 15:30",
+          "Bruno · Corte confirmado"
+        ]
+      ]
+    },
+    {
+      "name": "Mariana · Professora",
+      "alt": "Mariana usa o celular ao preparar uma aula",
+      "title": "Cabe mais uma aula na quinta?",
+      "steps": [
+        [
+          "Mariana, encontrei dois horários de uma hora na quinta. Qual você prefere para a aula da Beatriz?",
+          "14:00 · 17:00",
+          "Quinta · Horários livres",
+          "14:00",
+          "17:00"
+        ],
+        [
+          "Anotei a aula da Beatriz na quinta. O outro horário continua livre.",
+          "",
+          "Beatriz · Aula individual"
+        ]
+      ]
+    },
+    {
+      "name": "Camila · Banho e tosa",
+      "alt": "Camila consulta o celular ao lado de um cachorro após o banho",
+      "title": "Já está na hora de voltar?",
+      "steps": [
+        [
+          "Camila, já faz 15 dias desde o último banho do Thor. Quer convidar a Ana para marcar o próximo?",
+          "Thor",
+          "Retorno sugerido",
+          "Ver mensagem"
+        ],
+        [
+          "“Oi, Ana! Já está na hora do próximo banho do Thor. Quer escolher um horário?”",
+          "Ana",
+          "Prévia do convite",
+          "Simular envio e abrir reserva"
+        ],
+        [
+          "Agora você é a Ana. Escolha um horário na página de reservas do pet shop.",
+          "Banho · 60 min",
+          "Amanhã · Escolha um horário",
+          "09:00",
+          "13:00"
+        ],
+        [
+          "Na página real, Ana confirma o e-mail com um código antes de concluir a reserva.",
+          "",
+          "Banho do Thor · Reserva temporária",
+          "Simular confirmação"
+        ],
+        [
+          "Tudo certo! O banho do Thor entrou na agenda da Camila.",
+          "",
+          "Thor · Banho confirmado"
+        ]
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "title": "Hoje tem piscina, mãe?",
+      "intro": "Marina e o pai de Lucas, de 10 anos, dividem as caronas. Antes de fechar a mochila, ela confere a agenda que os dois compartilham.",
+      "lines": [
+        [
+          "Marina, mãe do Lucas",
+          "Tasking, que horas o Lucas tem inglês e natação hoje?"
+        ],
+        [
+          "Tasking",
+          "Inglês às 14h e natação às 16h30 . O pai dele anotou que vai buscá-lo no inglês."
+        ],
+        [
+          "Marina, mãe do Lucas",
+          "Então me lembra às 13h de colocar os óculos na mochila?"
+        ],
+        [
+          "Tasking",
+          "Combinado! Deixei o lembrete das 13h na sua agenda pessoal."
+        ]
+      ]
+    },
+    {
+      "title": "Dá tempo de um café na praça?",
+      "intro": "Seu Antônio quer passar na praça antes da consulta. Com a autorização dele, Clara, sua filha, organiza os horários dos remédios e das consultas e entrega essa programação em particular à enfermeira Joana. No Tasking, elas compartilham só os combinados do passeio.",
+      "lines": [
+        [
+          "Joana, enfermeira",
+          "Tasking, a Clara compartilhou a agenda comigo. Que horas ela vem buscar a gente?"
+        ],
+        [
+          "Tasking",
+          "Ela marcou a saída para as 10h . E deixou um recado: “Pai, hoje o café é por minha conta!”"
+        ],
+        [
+          "Joana, enfermeira",
+          "Ele vai adorar! Anota que a gente espera por ela na praça às 9h30."
+        ],
+        [
+          "Tasking",
+          "Anotei 9h30 · Encontro na praça na agenda compartilhada. A Clara também pode ver."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Inter;
+  src: url(/inter-latin-wght.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url(/poppins-latin-800-italic.woff2);
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+@theme {
+  --font-sans: Inter, Arial, sans-serif;
+  --color-ink: #0e1a3f;
+  --color-muted: #475b7b;
+  --color-action: #164fd6;
+  --color-brand: #2f6fed;
+  --color-night: #071640;
+  --color-edge: #dce6f7;
+  --color-mist: #f2f7ff;
+  --shadow-lift: 0 30px 65px -24px #184b9938, 0 6px 20px #2f6fed0c;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    @apply text-ink bg-white antialiased;
+  }
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #1475ef;
+    outline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.052em;
+    line-height: 1.08;
+    font-weight: 780;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.45rem, 5.1vw, 4.8rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  em {
+    font-family: Poppins, Inter, sans-serif;
+    color: var(--color-action);
+    font-weight: 800;
+  }
+}
+@layer components {
+  .wrap {
+    @apply mx-auto w-[91%] max-w-[1180px];
+  }
+  .pill {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition-colors active:scale-95;
+  }
+  .primary {
+    @apply bg-action text-white shadow-lg shadow-brand/20 hover:bg-blue-800;
+  }
+  .soft {
+    @apply bg-white text-ink border border-edge hover:bg-mist;
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse at 85% 35%, #c8edff 0, transparent 45%),
+      radial-gradient(ellipse at 72% 110%, #95bcff, transparent 55%),
+      linear-gradient(155deg, #fff 12%, #edf6ff 65%, #cfdeff);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero:before,
+  .hero:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 115%;
+    height: 300px;
+    bottom: -228px;
+    left: -7%;
+    border-radius: 50%;
+    transform: rotate(-5deg);
+    background: linear-gradient(#ffffff8c, transparent);
+    border-top: 1px solid white;
+  }
+  .hero:after {
+    transform: rotate(4deg);
+    bottom: -260px;
+  }
+  .panel {
+    @apply rounded-[28px] border border-edge bg-white p-6 sm:p-9;
+  }
+  .label {
+    @apply flex gap-2 items-center text-sm font-bold text-action;
+  }
+  .orbit {
+    position: absolute;
+    width: 98%;
+    height: 66%;
+    top: 20%;
+    left: 1%;
+    border: 1px solid white;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    box-shadow: 0 0 20px #fff8;
+  }
+  .tile {
+    @apply absolute grid size-12 place-items-center rounded-2xl border border-white bg-white/80 shadow-lift backdrop-blur-sm;
+  }
+  .strip {
+    animation: slide 35s linear infinite;
+    width: max-content;
+    display: flex;
+  }
+  .strip:hover,
+  .strip:focus-within {
+    animation-play-state: paused;
+  }
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@layer components {
+  .space-section {
+    @apply py-14 lg:py-24;
+  }
+  .tool {
+    @apply inline-grid size-11 place-items-center rounded-full hover:bg-mist;
+  }
+  .field {
+    @apply mt-2 block min-h-12 w-full min-w-0 rounded-xl border border-edge bg-white px-3 py-2 text-base font-normal;
+  }
+}
